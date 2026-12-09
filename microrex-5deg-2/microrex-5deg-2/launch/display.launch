@@ -1,6 +1,4 @@
 <launch>
-  <arg
-    name="model" />
   <param
     name="robot_description"
     textfile="$(find microrex-5deg-2)/urdf/microrex-5deg-2.urdf" />
@@ -15,6 +13,5 @@
   <node
     name="rviz"
     pkg="rviz"
-    type="rviz"
-    args="-d $(find microrex-5deg-2)/urdf.rviz" />
+    type="rviz" />
 </launch>
