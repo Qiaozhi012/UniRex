@@ -1,0 +1,23 @@
+{
+  "velocity": {
+    "checkpoint": "checkpoints/velocity/model_4999.pt",
+    "sha256": "c43f59b44db9e80893fc6b970c5a8101bac8f5b73c3c78ceb9bb9ec880a365b5",
+    "num_envs": 2048,
+    "iterations": 5000,
+    "seed": 42
+  },
+  "standup": {
+    "checkpoint": "checkpoints/standup/model_4999.pt",
+    "sha256": "f6ceb3cd3b20bd0683076cea3f3da8783768353e2e0605750c6a9d8df0f47198",
+    "num_envs": 2048,
+    "iterations": 5000,
+    "seed": 42
+  },
+  "velstand": {
+    "checkpoint": "checkpoints/velstand/model_3999.pt",
+    "sha256": "0b45c8edde821aed16002c27ada26427e6743e24765bb9b583ec04f34abf7403",
+    "num_envs": 2048,
+    "iterations": 4000,
+    "seed": 42
+  }
+}

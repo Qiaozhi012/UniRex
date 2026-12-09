@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?><!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter --><robot name="microrex-S288.SLDASM">
+  <link name="link_truck_base">
+    <inertial>
+      <origin xyz="0.000136811544599897 -8.46817626048954E-06 0.015091446359004" rpy="0 0 0"/>
+      <mass value="0.132120197345939"/>
+      <inertia ixx="3.83003314196075E-05" ixy="7.1750893273039E-09" ixz="-5.36734262274765E-06" iyy="3.8174091709471E-05" iyz="3.58342886422258E-08" izz="4.95446237266778E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_truck_base.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_truck_base.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="link_neck_pitch">
+    <inertial>
+      <origin xyz="-4.59150431276339E-07 -0.0249997039668611 -0.0136535302246718" rpy="0 0 0"/>
+      <mass value="0.0431068808237449"/>
+      <inertia ixx="6.94038643316093E-06" ixy="-1.90171956794006E-08" ixz="5.70498027125039E-20" iyy="3.9282321496899E-06" iyz="-8.88514560132609E-20" izz="6.26457066456953E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_neck_pitch.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_neck_pitch.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_neck_pitch" type="revolute">
+    <origin xyz="0.041 -0.013 0.0444" rpy="-1.5707963267949 0 3.14159265358979"/>
+    <parent link="link_truck_base"/>
+    <child link="link_neck_pitch"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.0472" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_head_pitch">
+    <inertial>
+      <origin xyz="0.0128282564258022 0.0137807150056238 -9.61937120728951E-07" rpy="0 0 0"/>
+      <mass value="0.00571590606702367"/>
+      <inertia ixx="5.48307687754574E-07" ixy="-1.35278723787967E-08" ixz="2.93795122628092E-13" iyy="6.42961987221629E-07" iyz="2.75936074351076E-11" izz="8.94627834510619E-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_head_pitch.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 0.35"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_head_pitch.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_head_pitch" type="revolute">
+    <origin xyz="0 -0.049999418216626 -4.9871673431413E-05" rpy="3.14159265358979 1.5707963267949 0"/>
+    <parent link="link_neck_pitch"/>
+    <child link="link_head_pitch"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_head_yaw">
+    <inertial>
+      <origin xyz="0.00614594064056001 3.74989327807624E-05 0.0127808629128752" rpy="0 0 0"/>
+      <mass value="0.0267298576778736"/>
+      <inertia ixx="2.5462132262246E-06" ixy="-9.50859783968264E-09" ixz="-4.26653398255698E-08" iyy="4.8847016781801E-06" iyz="-6.37729092259054E-10" izz="4.7283459402399E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_head_yaw.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_head_yaw.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_head_yaw" type="revolute">
+    <origin xyz="0.013 0.0267002908916867 0" rpy="-1.57079633 -1.5707963267949 0"/>
+    <parent link="link_head_pitch"/>
+    <child link="link_head_yaw"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.96706" upper="2.96706" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_head_roll">
+    <inertial>
+      <origin xyz="0.0104870683484224 0.00110012456792095 -0.00473755087028984" rpy="0 0 0"/>
+      <mass value="0.128356741622009"/>
+      <inertia ixx="7.6662883774934E-05" ixy="1.77377731517695E-08" ixz="2.95315756204467E-06" iyy="5.97438893662746E-05" iyz="2.29936672153194E-07" izz="5.04337150997666E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_head_roll.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_head_roll.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_head_roll" type="revolute">
+    <origin xyz="-0.0144999999999949 0 0.0130001625651147" rpy="0.00000000 -1.5707963267949 0"/>
+    <parent link="link_head_yaw"/>
+    <child link="link_head_roll"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.436332" upper="0.436332" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_mouth_pitch">
+    <inertial>
+      <origin xyz="0.00547552563375571 0.022366662913871 -0.0253455279043101" rpy="0 0 0"/>
+      <mass value="0.0119967302290292"/>
+      <inertia ixx="1.54472525552012E-05" ixy="-9.90242169151937E-07" ixz="4.73139696526273E-08" iyy="9.84597722200794E-06" iyz="2.29861747635284E-07" izz="6.47363773544984E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_mouth_pitch.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 0.35"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_mouth_pitch.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_mouth_pitch" type="revolute">
+    <origin xyz="-0.0091901284712462 -0.0262500000000026 -0.00283219495496419" rpy="-1.5707963267949 0 3.14159265358979"/>
+    <parent link="link_head_roll"/>
+    <child link="link_mouth_pitch"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="0.41887902" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_left_hip_yaw">
+    <inertial>
+      <origin xyz="-4.21615849570227E-05 0.000542971801719902 0.0189022250886897" rpy="0 0 0"/>
+      <mass value="0.0235426708442795"/>
+      <inertia ixx="3.60358536109238E-06" ixy="-6.37729092261253E-10" ixz="9.50859783971038E-09" iyy="3.21933752854179E-06" iyz="7.77862562260226E-08" izz="2.17472499250308E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_hip_yaw.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_hip_yaw.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_left_hip_yaw" type="revolute">
+    <origin xyz="0.0124999999999994 0.0205000000000002 -0.00299999999999749" rpy="3.14159265358979 0 1.5707963267949"/>
+    <parent link="link_truck_base"/>
+    <child link="link_left_hip_yaw"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.52359878" upper="0.61086524" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_left_hip_roll">
+    <inertial>
+      <origin xyz="0.0113652052610219 9.93597769033266E-05 -0.0127742551347168" rpy="0 0 0"/>
+      <mass value="0.00683662348594134"/>
+      <inertia ixx="1.29227159821146E-06" ixy="3.90542562244049E-09" ixz="1.40758519422632E-08" iyy="1.64378707970218E-06" iyz="1.09176328810911E-08" izz="6.97442674130966E-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_hip_roll.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 0.35"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_hip_roll.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_left_hip_roll" type="revolute">
+    <origin xyz="0 0.014299743346859 0.0144502908916867" rpy="-1.5707963267949 0 0"/>
+    <parent link="link_left_hip_yaw"/>
+    <child link="link_left_hip_roll"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.383972" upper="0.383972" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_left_hip_pitch">
+    <inertial>
+      <origin xyz="0.00748360555631104 0.00491709822603159 0.0160949773814109" rpy="0 0 0"/>
+      <mass value="0.0381988782313081"/>
+      <inertia ixx="5.12700590990472E-06" ixy="4.62465591003081E-07" ixz="2.35314544692147E-08" iyy="5.25461606635513E-06" iyz="-7.19880265019887E-08" izz="7.97627369809083E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_hip_pitch.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_hip_pitch.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_left_hip_pitch" type="revolute">
+    <origin xyz="0.0228999999999998 -0.000262452036403432 -0.0145999999999911" rpy="-1.5707963267949 0 -1.5707963267949"/>
+    <parent link="link_left_hip_roll"/>
+    <child link="link_left_hip_pitch"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_left_knee">
+    <inertial>
+      <origin xyz="4.12049930299755E-05 0.0312171241017612 -0.0122077252480418" rpy="0 0 0"/>
+      <mass value="0.0240736243697846"/>
+      <inertia ixx="3.66605988796102E-06" ixy="9.50868560302561E-09" ixz="-6.37737869530859E-10" iyy="2.0305314973926E-06" iyz="7.68578310474094E-08" izz="3.39077172789478E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_knee.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_knee.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_left_knee" type="revolute">
+    <origin xyz="0.0345000000000007 0.000499999999999006 -0.000300000000000605" rpy="3.14159265358979 0 1.5707963267949"/>
+    <parent link="link_left_hip_pitch"/>
+    <child link="link_left_knee"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_left_ankle">
+    <inertial>
+      <origin xyz="-0.0119214589176461 -0.0169567992883937 0.0141812336843056" rpy="0 0 0"/>
+      <mass value="0.0700994373488053"/>
+      <inertia ixx="7.43932521951058E-06" ixy="-2.21920455345792E-06" ixz="2.56787747491052E-07" iyy="1.72727700035709E-05" iyz="2.48348552593232E-07" izz="1.99258657783161E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_ankle.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_left_ankle.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_left_ankle" type="revolute">
+    <origin xyz="0 0.040237547963597 0" rpy="3.14159265358979 0 0"/>
+    <parent link="link_left_knee"/>
+    <child link="link_left_ankle"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_right_hip_yaw">
+    <inertial>
+      <origin xyz="-4.21615849570296E-05 0.000542971801720173 0.01890222508869" rpy="0 0 0"/>
+      <mass value="0.0235426708442794"/>
+      <inertia ixx="3.60358536109241E-06" ixy="-6.37729092294032E-10" ixz="9.50859783972879E-09" iyy="3.21933752854181E-06" iyz="7.77862562259761E-08" izz="2.17472499250306E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_hip_yaw.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_hip_yaw.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_right_hip_yaw" type="revolute">
+    <origin xyz="0.012499999999999 -0.0204999999999996 -0.00299999999999983" rpy="3.14159265358979 0 1.5707963267949"/>
+    <parent link="link_truck_base"/>
+    <child link="link_right_hip_yaw"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.61086524" upper="0.52359878" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_right_hip_roll">
+    <inertial>
+      <origin xyz="0.0113652046100739 -9.93583598490541E-05 -0.0127742545129457" rpy="0 0 0"/>
+      <mass value="0.00683662564712847"/>
+      <inertia ixx="1.29227191867572E-06" ixy="-3.90549419640789E-09" ixz="1.40757530221007E-08" iyy="1.64378743094765E-06" iyz="-1.09175744248193E-08" izz="6.97442680056369E-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_hip_roll.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.698039215686274 0.698039215686274 0.698039215686274 0.35"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_hip_roll.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_right_hip_roll" type="revolute">
+    <origin xyz="0 0.0142997433468602 0.0144502908916867" rpy="1.5707963267949 0 3.14159265358979"/>
+    <parent link="link_right_hip_yaw"/>
+    <child link="link_right_hip_roll"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.383972" upper="0.383972" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_right_hip_pitch">
+    <inertial>
+      <origin xyz="-0.00779862482881574 0.0049368145415691 0.0160946662923908" rpy="0 0 0"/>
+      <mass value="0.0381988569634803"/>
+      <inertia ixx="5.12701048228514E-06" ixy="-4.47017135328055E-07" ixz="-2.22548121503064E-08" iyy="5.25461597667593E-06" iyz="-7.28104445806577E-08" izz="7.97627887313913E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_hip_pitch.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_hip_pitch.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_right_hip_pitch" type="revolute">
+    <origin xyz="0.0229 0 -0.0146" rpy="-1.5708 0 -1.5708"/>
+    <parent link="link_right_hip_roll"/>
+    <child link="link_right_hip_pitch"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_right_knee">
+    <inertial>
+      <origin xyz="-0.0314795761381639 -4.12049930208196E-05 0.0122077252480424" rpy="0 0 0"/>
+      <mass value="0.0240736243697853"/>
+      <inertia ixx="2.03053149739261E-06" ixy="9.50868560302216E-09" ixz="7.68578310474365E-08" iyy="3.666059887961E-06" iyz="-6.37737869540909E-10" izz="3.39077172789484E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_knee.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_knee.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_right_knee" type="revolute">
+    <origin xyz="-0.0345 0.000499999999999763 -0.000301999999999754" rpy="0 0 0"/>
+    <parent link="link_right_hip_pitch"/>
+    <child link="link_right_knee"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_right_ankle">
+    <inertial>
+      <origin xyz="0.0123484893516602 -0.0174284455405362 0.0142724824259199" rpy="0 0 0"/>
+      <mass value="0.0754218590984377"/>
+      <inertia ixx="8.04880759861401E-06" ixy="2.22294666682338E-06" ixz="-2.57098685884616E-07" iyy="1.93207295966779E-05" iyz="2.12334369185273E-07" izz="2.15603352823262E-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_ankle.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_right_ankle.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_right_ankle" type="revolute">
+    <origin xyz="-0.0405000000000001 0 0" rpy="0 0 -1.5707963267949"/>
+    <parent link="link_right_knee"/>
+    <child link="link_right_ankle"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="0.55" velocity="14.9"/>
+  </joint>
+  <link name="link_tail_yaw">
+    <inertial>
+      <origin xyz="3.92872517230271E-06 -0.0451933657949113 -0.00345398866081877" rpy="0 0 0"/>
+      <mass value="0.0319834325377961"/>
+      <inertia ixx="5.07196561004941E-06" ixy="-9.53003745874925E-10" ixz="-4.28149427123853E-10" iyy="4.30360693424249E-06" iyz="-4.70422160119578E-07" izz="5.29666698304795E-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_tail_yaw.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://microrex-5deg-2/meshes/link_tail_yaw.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_tail_yaw" type="revolute">
+    <origin xyz="-0.038323250112542 0 -0.00287747600296797" rpy="2.44346095279207 0 1.5707963267949"/>
+    <parent link="link_truck_base"/>
+    <child link="link_tail_yaw"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-1" upper="1" effort="0.55" velocity="14.9"/>
+  </joint>
+</robot>

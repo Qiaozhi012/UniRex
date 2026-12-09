@@ -1,0 +1,17 @@
+[Unit]
+Description=UniRex Bluetooth gamepad state machine
+After=bluetooth.service rsetup-hciattach@ttyS1.service network-online.target
+Wants=bluetooth.service rsetup-aic8800-reset@ttyS1.service rsetup-hciattach@ttyS1.service network-online.target
+
+[Service]
+Type=simple
+User=radxa
+SupplementaryGroups=input dialout
+WorkingDirectory=/home/radxa/Unirex/unirex_deploy
+ExecStart=/home/radxa/Unirex/unirex_deploy/.venv/bin/python /home/radxa/Unirex/unirex_deploy/scripts/unirex_gamepad_supervisor.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+{
+  "robot": "unirex_s288",
+  "contract": "unirex_tail_phase_63d_v1",
+  "checkpoint": "model_4999.pt",
+  "checkpoint_sha256": "f6ceb3cd3b20bd0683076cea3f3da8783768353e2e0605750c6a9d8df0f47198",
+  "policy_file": "policy.onnx",
+  "onnx_sha256": "7ace92ddb309c24d24489ee91ca37d34cbdcf5255e2a3a39a6cf71444a14d925",
+  "config_file": "robot_config.json",
+  "config_sha256": "b7e6cf7c7703d304b90271da1311529bb39f62fc13e6c411452dc5b71267483a",
+  "policy_task": "UniRex-StandUp",
+  "normalization": "embedded",
+  "torch_onnx_max_abs_error": 2.980232238769531e-07,
+  "calibration_file": "calibration.json",
+  "calibration_sha256": "129ca824fb7c02560c39b2a6e4905156f81e9bf947746aaa811ce919c9c9da71"
+}

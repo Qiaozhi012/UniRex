@@ -1,0 +1,499 @@
+{
+  "keyframes": [
+    {
+      "t": 0.0,
+      "neck": 0.0,
+      "head_pitch": 0.0,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": 0.0
+    },
+    {
+      "t": 0.1,
+      "neck": 0.0,
+      "head_pitch": -0.088,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.0005
+    },
+    {
+      "t": 0.2,
+      "neck": 0.0,
+      "head_pitch": -0.096,
+      "head_yaw": 0.259,
+      "head_roll": 0.0,
+      "body_pitch": 0.03954,
+      "body_z": -0.00604,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.00867
+    },
+    {
+      "t": 0.3,
+      "neck": 0.0,
+      "head_pitch": 0.1,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.16196,
+      "body_z": -0.01686,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": -0.02262
+    },
+    {
+      "t": 0.4,
+      "neck": 0.0,
+      "head_pitch": 0.026,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.16464,
+      "body_z": -0.02,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": -0.03454
+    },
+    {
+      "t": 0.5,
+      "neck": 0.0,
+      "head_pitch": -0.195,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.08471,
+      "body_z": -0.01966,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": -0.03761
+    },
+    {
+      "t": 0.6,
+      "neck": 0.0,
+      "head_pitch": -0.345,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.01653,
+      "body_z": -0.01,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": -0.0256
+    },
+    {
+      "t": 0.7,
+      "neck": 0.0,
+      "head_pitch": -0.35,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.00054,
+      "body_z": -0.00034,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.00737
+    },
+    {
+      "t": 0.8,
+      "neck": 0.0,
+      "head_pitch": -0.183,
+      "head_yaw": 0.181,
+      "head_roll": 0.0,
+      "body_pitch": 0.04015,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": 0.00577
+    },
+    {
+      "t": 0.9,
+      "neck": 0.0,
+      "head_pitch": 0.1,
+      "head_yaw": -0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.16709,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": 0.0249
+    },
+    {
+      "t": 1.0,
+      "neck": 0.0,
+      "head_pitch": 0.026,
+      "head_yaw": -0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.1649,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": 0.04477
+    },
+    {
+      "t": 1.1,
+      "neck": 0.0,
+      "head_pitch": -0.195,
+      "head_yaw": -0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.07473,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": 0.05187
+    },
+    {
+      "t": 1.2,
+      "neck": 0.0,
+      "head_pitch": -0.345,
+      "head_yaw": -0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.00783,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.423,
+      "body_roll": 0.03745
+    },
+    {
+      "t": 1.3,
+      "neck": 0.0,
+      "head_pitch": -0.35,
+      "head_yaw": -0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": 0.01225
+    },
+    {
+      "t": 1.4,
+      "neck": 0.0,
+      "head_pitch": -0.183,
+      "head_yaw": -0.181,
+      "head_roll": 0.0,
+      "body_pitch": 0.02559,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.00232
+    },
+    {
+      "t": 1.5,
+      "neck": 0.0,
+      "head_pitch": 0.1,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.09812,
+      "body_z": -0.00425,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.01071
+    },
+    {
+      "t": 1.6,
+      "neck": 0.0,
+      "head_pitch": 0.026,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": 0.067,
+      "body_z": -0.01358,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.02201
+    },
+    {
+      "t": 1.7,
+      "neck": 0.0,
+      "head_pitch": -0.195,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": -0.00182,
+      "body_z": -0.01686,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": -0.03171
+    },
+    {
+      "t": 1.8,
+      "neck": 0.0,
+      "head_pitch": -0.345,
+      "head_yaw": 0.7,
+      "head_roll": 0.0,
+      "body_pitch": -0.02619,
+      "body_z": -0.01253,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.459,
+      "body_roll": -0.03596
+    },
+    {
+      "t": 1.9,
+      "neck": 0.0,
+      "head_pitch": -0.183,
+      "head_yaw": 0.441,
+      "head_roll": 0.0,
+      "body_pitch": -0.00514,
+      "body_z": -0.00516,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.03189
+    },
+    {
+      "t": 2.0,
+      "neck": 0.0,
+      "head_pitch": 0.1,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": -0.00031,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.02006
+    },
+    {
+      "t": 2.1,
+      "neck": 0.0,
+      "head_pitch": 0.026,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": -0.00709
+    },
+    {
+      "t": 2.2,
+      "neck": 0.0,
+      "head_pitch": -0.143,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": -0.00021
+    },
+    {
+      "t": 2.3,
+      "neck": 0.0,
+      "head_pitch": -0.17,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": 0.0
+    },
+    {
+      "t": 2.4,
+      "neck": 0.0,
+      "head_pitch": -0.051,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 1.0,
+      "body_roll": 0.0
+    },
+    {
+      "t": 2.5,
+      "neck": 0.0,
+      "head_pitch": 0.0,
+      "head_yaw": 0.0,
+      "head_roll": 0.0,
+      "body_pitch": 0.0,
+      "body_z": 0.0,
+      "twist": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "skill": null,
+      "soften": false,
+      "relax": false,
+      "mouth": 0.0,
+      "body_roll": 0.0
+    }
+  ],
+  "fps": 30
+}

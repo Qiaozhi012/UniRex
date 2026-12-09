@@ -1,0 +1,231 @@
+<mujoco model="unirex_s288">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <default>
+    <default class="unirex">
+      <joint damping="0.15" frictionloss="0.1" armature="0.005" />
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom group="3" contype="1" conaffinity="1" condim="3" friction="1 0.005 0.0001" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture name="unirex_photo_palette" type="2d" file="assets/unirex_photo_palette.png" />
+    <material name="unirex_photo_paint" texture="unirex_photo_palette" shininess="0.22" />
+    <mesh name="left_thigh_link_0_paint" file="left_thigh_link_0_paint.obj" />
+    <mesh name="left_foot_link_1_paint" file="left_foot_link_1_paint.obj" />
+    <mesh name="right_thigh_link_0_paint" file="right_thigh_link_0_paint.obj" />
+    <mesh name="right_foot_link_1_paint" file="right_foot_link_1_paint.obj" />
+    <mesh name="base_link_0" file="base_link_0.stl" />
+    <mesh name="base_link_1" file="base_link_1.stl" />
+    <mesh name="base_link_2" file="base_link_2.stl" />
+    <mesh name="base_link_3" file="base_link_3.stl" />
+    <mesh name="base_link_4" file="base_link_4.stl" />
+    <mesh name="base_link_5" file="base_link_5.stl" />
+    <mesh name="neck_holder_link_0" file="neck_holder_link_0.stl" />
+    <mesh name="neck_holder_link_1" file="neck_holder_link_1.stl" />
+    <mesh name="neck_pitch_link_0" file="neck_pitch_link_0.stl" />
+    <mesh name="neck_pitch_link_1" file="neck_pitch_link_1.stl" />
+    <mesh name="head_link_0" file="head_link_0.stl" />
+    <mesh name="head_link_1" file="head_link_1.stl" />
+    <mesh name="head_link_2" file="head_link_2.stl" />
+    <mesh name="head_link_3" file="head_link_3.stl" />
+    <mesh name="head_internal_output_link_0" file="head_internal_output_link_0.stl" />
+    <mesh name="jaw_link_0" file="jaw_link_0.stl" />
+    <mesh name="tail_spool_link_0" file="tail_spool_link_0.stl" />
+    <mesh name="tail_spool_link_1" file="tail_spool_link_1.stl" />
+    <mesh name="tail_segment_2_link_0" file="tail_segment_2_link_0.stl" />
+    <mesh name="tail_segment_3_link_0" file="tail_segment_3_link_0.stl" />
+    <mesh name="tail_segment_4_link_0" file="tail_segment_4_link_0.stl" />
+    <mesh name="tail_segment_4_link_1" file="tail_segment_4_link_1.stl" />
+    <mesh name="left_hip_yaw_link_0" file="left_hip_yaw_link_0.stl" />
+    <mesh name="left_hip_yaw_link_1" file="left_hip_yaw_link_1.stl" />
+    <mesh name="left_hip_roll_link_0" file="left_hip_roll_link_0.stl" />
+    <mesh name="left_hip_roll_link_1" file="left_hip_roll_link_1.stl" />
+    <mesh name="left_thigh_link_0" file="left_thigh_link_0.stl" />
+    <mesh name="left_thigh_link_1" file="left_thigh_link_1.stl" />
+    <mesh name="left_shank_link_0" file="left_shank_link_0.stl" />
+    <mesh name="left_shank_link_1" file="left_shank_link_1.stl" />
+    <mesh name="left_foot_link_0" file="left_foot_link_0.stl" />
+    <mesh name="left_foot_link_1" file="left_foot_link_1.stl" />
+    <mesh name="right_hip_yaw_link_0" file="right_hip_yaw_link_0.stl" />
+    <mesh name="right_hip_yaw_link_1" file="right_hip_yaw_link_1.stl" />
+    <mesh name="right_hip_roll_link_0" file="right_hip_roll_link_0.stl" />
+    <mesh name="right_hip_roll_link_1" file="right_hip_roll_link_1.stl" />
+    <mesh name="right_thigh_link_0" file="right_thigh_link_0.stl" />
+    <mesh name="right_thigh_link_1" file="right_thigh_link_1.stl" />
+    <mesh name="right_shank_link_0" file="right_shank_link_0.stl" />
+    <mesh name="right_shank_link_1" file="right_shank_link_1.stl" />
+    <mesh name="right_foot_link_0" file="right_foot_link_0.stl" />
+    <mesh name="right_foot_link_1" file="right_foot_link_1.stl" />
+    <mesh name="left_sole_collision" file="left_sole_collision.stl" />
+    <mesh name="right_sole_collision" file="right_sole_collision.stl" />
+  </asset>
+  <worldbody>
+    <body name="trunk_base" pos="0 0 0.147538484999" quat="0.999736458719 0.00167474084782 0.0228955646351 -3.83542452553e-05" childclass="unirex">
+      <freejoint name="trunk_base_freejoint" />
+      <inertial mass="0.132120197345939" pos="0.0001368115446 -8.46817626049e-06 0.015091446359" fullinertia="3.83003314196e-05 3.81740917095e-05 4.95446237267e-05 7.1750893273e-09 -5.36734262275e-06 3.58342886422e-08" />
+      <body name="neck_pitch" pos="0.0410000000001 -0.013 0.0185" quat="-1.14236252389e-15 1.14236252389e-15 0.707106781187 -0.707106781187" childclass="unirex">
+        <joint name="neck_pitch" type="hinge" axis="-4.89989749483e-12 -1.30499213599e-30 1" pos="0 0 0" limited="true" range="-2.6179938779914944 0.7853981633974483" />
+        <joint name="passive_neck_pitch_backlash" pos="0 0 0" axis="-4.89989749483e-12 -1.30499213599e-30 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+        <inertial mass="0.0431068808237449" pos="-4.59150431276e-07 -0.0249997039669 -0.0136535302247" fullinertia="6.94038643316e-06 3.92823214969e-06 6.26457066457e-06 -1.90171956794e-08 5.70498027125e-20 -8.88514560133e-20" />
+        <body name="head_pitch" pos="0 -0.0499995636537 -4.98716734368e-05" quat="1.14236252389e-15 0.707106781187 1.14236252389e-15 -0.707106781187" childclass="unirex">
+          <joint name="head_pitch" type="hinge" axis="1 2.06823107079e-13 -4.89990110131e-12" pos="0 0 0" limited="true" range="-0.7853981633974483 0.7853981633974483" />
+          <joint name="passive_head_pitch_backlash" pos="0 0 0" axis="1 2.06823107079e-13 -4.89990110131e-12" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+          <inertial mass="0.00571590606702367" pos="0.0128282564258 0.0137807150056 -9.61937120729e-07" fullinertia="5.48307687755e-07 6.42961987222e-07 8.94627834511e-07 -1.35278723788e-08 2.93795122628e-13 2.75936074351e-11" />
+          <body name="head_yaw" pos="0.00995038497976 0.0526001454546 -1.59475677855e-06" quat="-0.499999999199 0.500000000801 0.499999999199 0.500000000801" childclass="unirex">
+            <joint name="head_yaw" type="hinge" axis="5.45326987531e-17 -3.19932669265e-09 1" pos="0 0 0" limited="true" range="-1.5707963267948966 1.5707963267948966" />
+            <joint name="passive_head_yaw_backlash" pos="0 0 0" axis="5.45326987531e-17 -3.19932669265e-09 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+            <inertial mass="0.0267298576778736" pos="0.00614594064056 3.74989327808e-05 0.0127808629129" fullinertia="2.54621322622e-06 4.88470167818e-06 4.72834594024e-06 -9.50859783968e-09 -4.26653398256e-08 -6.37729092259e-10" />
+            <body name="head_roll" pos="-0.0145 0 0.0130001625651" quat="-0.707106781187 2.34550742762e-26 0.707106781187 -6.43790440649e-26" childclass="unirex">
+              <joint name="head_roll" type="hinge" axis="0 0 1" pos="0 0 0" limited="true" range="-0.3490658503988659 0.3490658503988659" />
+              <inertial mass="0.128356741622009" pos="0.0104870683484 0.00110012456792 -0.00473755087029" fullinertia="7.66628837749e-05 5.97438893663e-05 5.04337150998e-05 1.77377731518e-08 2.95315756204e-06 2.29936672153e-07" />
+              <body name="link_mouth_pitch" pos="-0.00919012847125 -0.02625 -0.00283219495496" quat="1.1423625239e-15 -1.14236252386e-15 -0.707106781187 0.707106781187" childclass="unirex">
+                <joint name="mouth_pitch" type="hinge" axis="0 0 -1" pos="0 0 0" limited="true" range="0.0 0.3490658503988659" />
+                <inertial mass="0.0119967302290292" pos="0.00547552563376 0.0223666629139 -0.0253455279043" fullinertia="1.54472525552e-05 9.84597722201e-06 6.47363773545e-06 -9.90242169152e-07 4.73139696526e-08 2.29861747635e-07" />
+                <geom name="jaw_link_0_visual" mesh="jaw_link_0" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+              </body>
+              <geom name="head_link_0_visual" mesh="head_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+              <geom name="head_link_1_visual" mesh="head_link_1" class="visual" rgba="0.59608 0.60784 0.60392 1" />
+              <geom name="head_link_2_visual" mesh="head_link_2" class="visual" rgba="0.89804 0.06667 0.07059 1" />
+              <geom name="head_link_3_visual" mesh="head_link_3" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+            </body>
+            <geom name="head_internal_output_link_0_visual" mesh="head_internal_output_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+          </body>
+          <geom name="neck_pitch_link_0_visual" mesh="neck_pitch_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+          <geom name="neck_pitch_link_1_visual" mesh="neck_pitch_link_1" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+        </body>
+        <geom name="neck_holder_link_0_visual" mesh="neck_holder_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+        <geom name="neck_holder_link_1_visual" mesh="neck_holder_link_1" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+      </body>
+      <body name="link_left_hip_yaw" pos="0.0124997091084 0.020500462795 -0.003" quat="1.14236252389e-15 0.707106781187 0.707106781187 1.14236252389e-15" childclass="unirex">
+        <joint name="left_hip_yaw" type="hinge" axis="-5.55111512313e-17 -4.89981422811e-12 1" pos="0 0 0" limited="true" range="-0.436332 0.523599" />
+        <joint name="passive_left_hip_yaw_backlash" pos="0 0 0" axis="-5.55111512313e-17 -4.89981422811e-12 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+        <inertial mass="0.0235426708442795" pos="-4.2161584957e-05 0.00054297180172 0.0189022250887" fullinertia="3.60358536109e-06 3.21933752854e-06 2.1747249925e-06 -6.37729092261e-10 9.50859783971e-09 7.7786256226e-08" />
+        <body name="link_left_hip_roll" pos="0 0.0143000342383 0.0424000000001" quat="-0.707106781187 0.707106781187 0 0" childclass="unirex">
+          <joint name="left_hip_roll" type="hinge" axis="-2.71814967143e-28 -9.79639736706e-12 1" pos="0 0 0" limited="true" range="-0.383972 0.383972" />
+          <joint name="passive_left_hip_roll_backlash" pos="0 0 0" axis="-2.71814967143e-28 -9.79639736706e-12 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+          <inertial mass="0.00683662348594134" pos="0.011365205261 9.93597769033e-05 -0.0127742551347" fullinertia="1.29227159821e-06 1.6437870797e-06 6.97442674131e-07 3.90542562244e-09 1.40758519423e-08 1.09176328811e-08" />
+          <body name="link_left_hip_pitch" pos="0.022899537205 3.11750625315e-13 -0.0146000342385" quat="0.5 -0.5 0.5 -0.5" childclass="unirex">
+            <joint name="left_hip_pitch" type="hinge" axis="-2.47123768337e-19 -1.56041846111e-13 1" pos="0 0 0" limited="true" range="-2.0943951023931953 2.0943951023931953" />
+            <joint name="passive_left_hip_pitch_backlash" pos="0 0 0" axis="-2.47123768337e-19 -1.56041846111e-13 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+            <inertial mass="0.0381988782313081" pos="0.00748360555631 0.00491709822603 0.0160949773814" fullinertia="5.1270059099e-06 5.25461606636e-06 7.97627369809e-06 4.62465591003e-07 2.35314544692e-08 -7.1988026502e-08" />
+            <body name="link_left_knee" pos="0.0344997024667 0.000499995687928 -0.000300000000001" quat="1.14236252389e-15 0.707106781187 0.707106781187 1.14236252389e-15" childclass="unirex">
+              <joint name="left_knee" type="hinge" axis="3.62864953203e-13 -3.23359059538e-15 1" pos="0 0 0" limited="true" range="-2.0943951023931953 0.0" />
+              <joint name="passive_left_knee_backlash" pos="0 0 0" axis="3.62864953203e-13 -3.23359059538e-15 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+              <inertial mass="0.0240736243697846" pos="4.120499303e-05 0.0312171241018 -0.012207725248" fullinertia="3.66605988796e-06 2.03053149739e-06 3.39077172789e-06 9.50868560303e-09 -6.37737869531e-10 7.68578310474e-08" />
+              <body name="link_left_ankle" pos="3.46944695195e-18 0.0404997517093 -6.93889390391e-18" quat="1.61554457443e-15 1 9.00927387786e-32 5.56830134608e-46" childclass="unirex">
+                <joint name="left_ankle" type="hinge" axis="-3.62864953203e-13 -6.46467974424e-15 1" pos="0 0 0" limited="true" range="-1.0471975511965976 1.0471975511965976" />
+                <joint name="passive_left_ankle_backlash" pos="0 0 0" axis="-3.62864953203e-13 -6.46467974424e-15 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+                <inertial mass="0.0700994373488053" pos="-0.0119214589176 -0.0169567992884 0.0141812336843" fullinertia="7.43932521951e-06 1.72727700036e-05 1.99258657783e-05 -2.21920455346e-06 2.56787747491e-07 2.48348552593e-07" />
+                <geom name="left_foot_collision" class="collision" mesh="left_sole_collision" type="mesh" priority="1" />
+                <site name="left_foot" pos="-0.0193244340742 -0.0319117103855 0.024302575312" size="0.003" group="3" />
+                <geom name="left_foot_link_0_visual" mesh="left_foot_link_0" class="visual" rgba="0.59608 0.60784 0.60392 1" />
+                <geom name="left_foot_link_1_visual" mesh="left_foot_link_1_paint" material="unirex_photo_paint" class="visual" />
+              </body>
+              <geom name="left_shank_link_0_visual" mesh="left_shank_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+              <geom name="left_shank_link_1_visual" mesh="left_shank_link_1" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+            </body>
+            <geom name="left_thigh_link_0_visual" mesh="left_thigh_link_0_paint" material="unirex_photo_paint" class="visual" />
+            <geom name="left_thigh_link_1_visual" mesh="left_thigh_link_1" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+          </body>
+          <geom name="left_hip_roll_link_0_visual" mesh="left_hip_roll_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+          <geom name="left_hip_roll_link_1_visual" mesh="left_hip_roll_link_1" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+        </body>
+        <geom name="left_hip_yaw_link_0_visual" mesh="left_hip_yaw_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+        <geom name="left_hip_yaw_link_1_visual" mesh="left_hip_yaw_link_1" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+      </body>
+      <body name="link_right_hip_yaw" pos="0.0124996452379 -0.0204997168465 -0.003" quat="1.14236252389e-15 0.707106781187 0.707106781187 1.14236252389e-15" childclass="unirex">
+        <joint name="right_hip_yaw" type="hinge" axis="5.55111512313e-17 -4.89978647253e-12 1" pos="0 0 0" limited="true" range="-0.523599 0.436332" />
+        <joint name="passive_right_hip_yaw_backlash" pos="0 0 0" axis="5.55111512313e-17 -4.89978647253e-12 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+        <inertial mass="0.0235426708442794" pos="-4.2161584957e-05 0.00054297180172 0.0189022250887" fullinertia="3.60358536109e-06 3.21933752854e-06 2.1747249925e-06 -6.37729092294e-10 9.50859783973e-09 7.7786256226e-08" />
+        <body name="link_right_hip_roll" pos="4.85722573274e-17 0.0143000981088 0.0424000000001" quat="1.14236252389e-15 1.14236252389e-15 0.707106781187 0.707106781187" childclass="unirex">
+          <joint name="right_hip_roll" type="hinge" axis="-4.69359610916e-22 9.79639736647e-12 1" pos="0 0 0" limited="true" range="-0.383972 0.383972" />
+          <joint name="passive_right_hip_roll_backlash" pos="0 0 0" axis="-4.69359610916e-22 9.79639736647e-12 1" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+          <inertial mass="0.00683662564712847" pos="0.0113652046101 -9.93583598491e-05 -0.0127742545129" fullinertia="1.29227191868e-06 1.64378743095e-06 6.97442680056e-07 -3.90549419641e-09 1.40757530221e-08 -1.09175744248e-08" />
+          <body name="link_right_hip_pitch" pos="0.0229003858182 -8.41181174924e-08 -0.014600098109" quat="0.499998163397 -0.499999999997 0.500001836603 -0.499999999997" childclass="unirex">
+            <joint name="right_hip_pitch" type="hinge" axis="-9.40799494515e-17 -3.67320515782e-06 0.999999999993" pos="0 0 0" limited="true" range="-2.0943951023931953 2.0943951023931953" />
+            <joint name="passive_right_hip_pitch_backlash" pos="0 0 0" axis="-9.40799494515e-17 -3.67320515782e-06 0.999999999993" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+            <inertial mass="0.0381988569634803" pos="-0.00779862482882 0.00493681454157 0.0160946662924" fullinertia="5.12701048229e-06 5.25461597668e-06 7.97627887314e-06 -4.47017135328e-07 -2.22548121503e-08 -7.28104445807e-08" />
+            <body name="link_right_knee" pos="-0.0344997158944 0.000499995882543 -0.000302000000015" quat="1 9.94177745221e-24 -2.74900973844e-23 2.86804084789e-29" childclass="unirex">
+              <joint name="right_knee" type="hinge" axis="9.12741528138e-17 3.67320536464e-06 -0.999999999993" pos="0 0 0" limited="true" range="0.0 2.0943951023931953" />
+              <joint name="passive_right_knee_backlash" pos="0 0 0" axis="9.12741528138e-17 3.67320536464e-06 -0.999999999993" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+              <inertial mass="0.0240736243697853" pos="-0.0314795761382 -4.12049930208e-05 0.012207725248" fullinertia="2.03053149739e-06 3.66605988796e-06 3.39077172789e-06 9.50868560302e-09 7.68578310474e-08 -6.37737869541e-10" />
+              <body name="link_right_ankle" pos="-0.0404993341897 -8.67361737988e-18 1.38777878078e-17" quat="-0.707106781187 -5.20492696128e-23 -1.55214048538e-23 0.707106781187" childclass="unirex">
+                <joint name="right_ankle" type="hinge" axis="3.67320536464e-06 -9.12741528138e-17 0.999999999993" pos="0 0 0" limited="true" range="-1.0471975511965976 1.0471975511965976" />
+                <joint name="passive_right_ankle_backlash" pos="0 0 0" axis="3.67320536464e-06 -9.12741528138e-17 0.999999999993" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+                <inertial mass="0.0754218590984377" pos="0.0123484893517 -0.0174284455405 0.0142724824259" fullinertia="8.04880759861e-06 1.93207295967e-05 2.15603352823e-05 2.22294666682e-06 -2.57098685885e-07 2.12334369185e-07" />
+                <geom name="right_foot_collision" class="collision" mesh="right_sole_collision" type="mesh" priority="1" />
+                <site name="right_foot" pos="0.0193252864151 -0.031914919309 0.0242734537365" size="0.003" group="3" />
+                <geom name="right_foot_link_0_visual" mesh="right_foot_link_0" class="visual" rgba="0.59608 0.60784 0.60392 1" />
+                <geom name="right_foot_link_1_visual" mesh="right_foot_link_1_paint" material="unirex_photo_paint" class="visual" />
+              </body>
+              <geom name="right_shank_link_0_visual" mesh="right_shank_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+              <geom name="right_shank_link_1_visual" mesh="right_shank_link_1" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+            </body>
+            <geom name="right_thigh_link_0_visual" mesh="right_thigh_link_0_paint" material="unirex_photo_paint" class="visual" />
+            <geom name="right_thigh_link_1_visual" mesh="right_thigh_link_1" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+          </body>
+          <geom name="right_hip_roll_link_0_visual" mesh="right_hip_roll_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+          <geom name="right_hip_roll_link_1_visual" mesh="right_hip_roll_link_1" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+        </body>
+        <geom name="right_hip_yaw_link_0_visual" mesh="right_hip_yaw_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+        <geom name="right_hip_yaw_link_1_visual" mesh="right_hip_yaw_link_1" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+      </body>
+      <body name="link_tail_yaw" pos="-0.01455 0 -0.00880012832657" quat="0.500000000002 0.5 -0.5 0.499999999998" childclass="unirex">
+        <joint name="tail_yaw" type="hinge" axis="1 0 0" pos="0 0 0" limited="true" range="-0.5235987755982988 0.5235987755982988" />
+        <joint name="passive_tail_yaw_backlash" pos="0 0 0" axis="1 0 0" solreflimit="0.01" solimplimit="0.95 0.999 0.0001" limited="true" range="-0.0349066 0.0349066" armature="0.001" damping="0.01" frictionloss="0" />
+        <inertial mass=".001" pos="0 0 0" diaginertia="2e-8 3e-8 3e-8" />
+        <geom name="tail_spool_link_0_visual" mesh="tail_spool_link_0" class="visual" pos="0.00880012832664 -0.01455 -7.12457731769e-14" quat="0.500000000002 -0.5 0.5 -0.499999999998" rgba="0.12157 0.11765 0.12549 1" />
+        <geom name="tail_spool_link_1_visual" mesh="tail_spool_link_1" class="visual" pos="0.00880012832664 -0.01455 -7.12457731769e-14" quat="0.500000000002 -0.5 0.5 -0.499999999998" rgba="0.89804 0.06667 0.07059 1" />
+      </body>
+      <site name="imu" pos="0 0 0" quat="1 0 0 0" size="0.003" group="3" />
+      <body name="battery_npf550" pos="-0.00103073101491 0.00511252228171 0.0149499999825">
+        <inertial mass="0.14" pos="0 0 0" fullinertia="7.11783333333e-05 1.99966666667e-05 7.65916666667e-05 -0 -0 -0" />
+      </body>
+      <geom name="base_link_0_visual" mesh="base_link_0" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+      <geom name="base_link_1_visual" mesh="base_link_1" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+      <geom name="base_link_2_visual" mesh="base_link_2" class="visual" rgba="0.12157 0.11765 0.12549 1" />
+      <geom name="base_link_3_visual" mesh="base_link_3" class="visual" rgba="0.59608 0.60784 0.60392 1" />
+      <geom name="base_link_4_visual" mesh="base_link_4" class="visual" rgba="0.89804 0.06667 0.07059 1" />
+      <geom name="base_link_5_visual" mesh="base_link_5" class="visual" rgba="0.95686 0.93333 0.87451 1" />
+      <body name="tail_segment_2_link" pos="-0.0365234448054 0 -0.0309224004437" quat="-0.305159413386 0.292376345792 0.654416473865 0.627003096945">
+        <joint name="passive_tail_hinge_1" type="hinge" axis="1 0 0" range="-0.174532925199 0.174532925199" damping=".005" frictionloss="0" armature="0" />
+        <geom name="tail_segment_2_link_0_visual" mesh="tail_segment_2_link_0" class="visual" pos="0.0226405510768 -6.93889390391e-18 0" quat="-0.706945029678 0.0151236573887 0.706945029679 -0.015123657389" rgba="0.89804 0.06667 0.07059 1" />
+        <inertial mass="0.0134331827922" pos="0.000497828373691 -0.0182987531697 0.000784687634053" fullinertia="2.65953135931e-06 2.17927978413e-06 2.42068737807e-06 5.87995149208e-08 -2.55209672399e-09 1.01374569058e-08" />
+        <body name="tail_segment_3_link" pos="0.00192867966146 -0.0349031108723 0.00149404652524" quat="0.998500526924 0.00336038712142 0.00252040727985 0.0545807024409">
+          <joint name="passive_tail_hinge_2" type="hinge" axis="1 0 0" range="-0.174532925199 0.174532925199" damping=".005" frictionloss="0" armature="0" />
+          <geom name="tail_segment_3_link_0_visual" mesh="tail_segment_3_link_0" class="visual" pos="0.0244001273531 0.0324267330877 -0.0016067692804" quat="-0.704877833741 0.056100262928 0.706790492852 0.0211470852379" rgba="0.89804 0.06667 0.07059 1" />
+          <inertial mass="0.0114182764024" pos="0.00185948462124 -0.0176200113358 0.000282283071339" fullinertia="1.94509906005e-06 1.40652865609e-06 1.80681315903e-06 1.10665300102e-07 -1.48521178407e-09 5.71086212144e-09" />
+          <body name="tail_segment_4_link" pos="0.00460999338301 -0.0345703262512 0.000538513560858" quat="0.992410472586 0.00505112689214 0.00253893230337 0.122839300883">
+            <joint name="passive_tail_hinge_3" type="hinge" axis="1 0 0" range="-0.174532925199 0.174532925199" damping=".005" frictionloss="0" armature="0" />
+            <geom name="tail_segment_4_link_0_visual" mesh="tail_segment_4_link_0" class="visual" pos="0.035537321789 0.0601242868757 -0.00265075250285" quat="-0.694852588171 0.146002874821 0.696431423666 0.104145635463" rgba="0.89804 0.06667 0.07059 1" />
+            <geom name="tail_segment_4_link_1_visual" mesh="tail_segment_4_link_1" class="visual" pos="0.035537321789 0.0601242868757 -0.00265075250285" quat="-0.694852588171 0.146002874821 0.696431423666 0.104145635463" rgba="0.89804 0.06667 0.07059 1" />
+            <inertial mass="0.00713002016533" pos="0.00174160959057 -0.0173443279412 0.00178531846243" fullinertia="1.12700154467e-06 5.81860828054e-07 1.1310159032e-06 6.8999484061e-08 -7.04042025654e-09 5.69843381229e-08" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="link_left_ankle" body2="link_right_ankle" />
+  </contact>
+  <keyframe>
+    <key name="home" qpos="0 0 0.147538484999 0.999736458719 0.00167474084782 0.0228955646351 -3.83542452553e-05 -0.0436332312999 -0.025026127696 -0.0126308528706 0 0 -0.00458380486816 -0.0907571211037 -0.526970212768 -1.00544297695 -0.524439366259 0.00712555134669 0.0907571211037 0.53345519812 1.02953743935 0.542218001578 0 0 0 0" />
+  </keyframe>
+  <sensor>
+    <framequat name="orientation" objtype="site" objname="imu" />
+    <gyro name="angular-velocity" site="imu" />
+    <gyro name="imu_ang_vel" site="imu" />
+    <velocimeter name="imu_lin_vel" site="imu" />
+    <accelerometer name="imu_accel" site="imu" />
+    <subtreeangmom name="root_angmom" body="trunk_base" />
+  </sensor>
+  <equality>
+    <joint name="tail_coupling_1" joint1="passive_tail_hinge_1" joint2="tail_yaw" polycoef="0 0.333333333333 0 0 0" solref=".004 1" solimp=".995 .999 .001" />
+    <joint name="tail_coupling_2" joint1="passive_tail_hinge_2" joint2="tail_yaw" polycoef="0 0.333333333333 0 0 0" solref=".004 1" solimp=".995 .999 .001" />
+    <joint name="tail_coupling_3" joint1="passive_tail_hinge_3" joint2="tail_yaw" polycoef="0 0.333333333333 0 0 0" solref=".004 1" solimp=".995 .999 .001" />
+  </equality>
+</mujoco>

@@ -1,0 +1,560 @@
+{
+  "status": "provisional_simulation_profile",
+  "limits_source": "User-specified leg travel 2026-11-10: hip pitch \u00b190\u00b0, knee forward 0\u2013120\u00b0, ankle \u00b160\u00b0 (user revised 2026-11-10) relative to URDF joint zero; other joint ranges retained. Not hardware encoder calibration or full-link collision certification. Hip yaw/roll matched to reference MicroDuck M4/Kp15 model on 2026-11-10. Recovery-only trial: bilateral hip pitch \u00b1120\u00b0 per operator. Recovery trial: forward neck_pitch to -150 degrees, backward end +45 degrees.",
+  "base_position_m": [
+    0.0,
+    0.0,
+    0.14612057016613542
+  ],
+  "reset_height_offset_m": [
+    -0.0025,
+    0.0025
+  ],
+  "joints": {
+    "neck_pitch": {
+      "home_rad": -0.13962634015954636,
+      "range_rad": [
+        -0.6543081684383796,
+        2.749083872950563
+      ],
+      "source_range_rad": [
+        -0.9161100050409312,
+        1.7018899949590687
+      ],
+      "limit_override_rad": [
+        -0.6543081684383796,
+        2.749083872950563
+      ]
+    },
+    "head_pitch": {
+      "home_rad": 0.19198621771937624,
+      "range_rad": [
+        -0.743319285596693,
+        0.8274770411982035
+      ],
+      "source_range_rad": [
+        -1.5287211221992447,
+        1.6128788778007552
+      ]
+    },
+    "head_yaw": {
+      "home_rad": 0.0,
+      "range_rad": [
+        -1.5707963267948966,
+        1.5707963267948966
+      ],
+      "source_range_rad": [
+        -2.96706,
+        2.96706
+      ]
+    },
+    "head_roll": {
+      "home_rad": 0.0,
+      "range_rad": [
+        -0.3490658503988659,
+        0.3490658503988659
+      ],
+      "source_range_rad": [
+        -0.436332,
+        0.436332
+      ],
+      "enabled": false
+    },
+    "mouth_pitch": {
+      "home_rad": 0.0,
+      "range_rad": [
+        0.0,
+        0.3490658503988659
+      ],
+      "source_range_rad": [
+        0.0,
+        0.41887902
+      ],
+      "enabled": false
+    },
+    "left_hip_yaw": {
+      "home_rad": 0.0,
+      "range_rad": [
+        -0.436332,
+        0.523599
+      ],
+      "source_range_rad": [
+        -0.52359878,
+        0.61086524
+      ]
+    },
+    "left_hip_roll": {
+      "home_rad": -5.940486641792253e-06,
+      "range_rad": [
+        -0.2967114778869253,
+        0.47123252211307465
+      ],
+      "source_range_rad": [
+        -0.2967114778869253,
+        0.47123252211307465
+      ]
+    },
+    "left_hip_pitch": {
+      "home_rad": -0.5235987755982988,
+      "range_rad": [
+        -2.0799033633271637,
+        2.108886841459227
+      ],
+      "source_range_rad": [
+        -1.5563082609339682,
+        1.5852917390660317
+      ],
+      "limit_override_rad": [
+        -2.0799033633271637,
+        2.108886841459227
+      ]
+    },
+    "left_knee": {
+      "home_rad": -1.0471975511965976,
+      "range_rad": [
+        -2.079903363327035,
+        0.0144917390661605
+      ],
+      "source_range_rad": [
+        -1.5563082609338394,
+        1.5852917390661605
+      ],
+      "limit_override_rad": [
+        -2.079903363327035,
+        0.0144917390661605
+      ],
+      "limit_override_source": "User specified forward flexion 0\u2013120 degrees, 2026-11-10; original URDF range retained separately."
+    },
+    "left_ankle": {
+      "home_rad": -0.5410520681182421,
+      "range_rad": [
+        -1.0471967535958562,
+        1.047198348797339
+      ],
+      "source_range_rad": [
+        -1.5707992023992585,
+        1.5708007976007414
+      ]
+    },
+    "right_hip_yaw": {
+      "home_rad": 0.0,
+      "range_rad": [
+        -0.523599,
+        0.436332
+      ],
+      "source_range_rad": [
+        -0.61086524,
+        0.52359878
+      ]
+    },
+    "right_hip_roll": {
+      "home_rad": -5.166219928590121e-06,
+      "range_rad": [
+        -0.47124362881964504,
+        0.2967003711803549
+      ],
+      "source_range_rad": [
+        -0.47124362881964504,
+        0.2967003711803549
+      ]
+    },
+    "right_hip_pitch": {
+      "home_rad": 0.5235987755982988,
+      "range_rad": [
+        -2.1088868093122093,
+        2.0799033954741812
+      ],
+      "source_range_rad": [
+        -1.5852917069190138,
+        1.5563082930809862
+      ],
+      "limit_override_rad": [
+        -2.1088868093122093,
+        2.0799033954741812
+      ]
+    },
+    "right_knee": {
+      "home_rad": 1.0471975511965976,
+      "range_rad": [
+        -0.014491706918327555,
+        2.079903395474868
+      ],
+      "source_range_rad": [
+        -1.5852917069183274,
+        1.5563082930816725
+      ],
+      "limit_override_rad": [
+        -0.014491706918327555,
+        2.079903395474868
+      ],
+      "limit_override_source": "User specified forward flexion 0\u2013120 degrees, 2026-11-10; original URDF range retained separately."
+    },
+    "right_ankle": {
+      "home_rad": 0.5410520681182421,
+      "range_rad": [
+        -1.0471972146617214,
+        1.0471978877314738
+      ],
+      "source_range_rad": [
+        -1.5707996634651238,
+        1.5708003365348762
+      ]
+    },
+    "tail_yaw": {
+      "home_rad": -0.01371804357458015,
+      "range_rad": [
+        -0.5235987755982988,
+        0.5235987755982988
+      ],
+      "source_range_rad": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "base_quaternion_wxyz": [
+    0.9999622085447147,
+    0.0,
+    0.008693761117979208,
+    0.0
+  ],
+  "tail_swing": {
+    "enabled": true,
+    "amplitude_rad": 0.2617993877991494,
+    "frequency_hz": 0.8,
+    "position_std_rad": 0.1,
+    "velocity_std_rad_s": 0.8,
+    "reward_weight": 0.3
+  },
+  "model_revision": "battery140_yaw90_back10mm_sole_tail_limits_20261109_speedpenalty8_learnedhome_hip90_knee120_ankle60_duckhips_sole5deg_v2_duckhome52_ankleminus5_hipplus5_neckm2p5_ankle30_hip30_neckm7p5_neck_restore_m2p5_cad20261120_legacyzero_linkedtail_assembledfoot_recovery_hip120_neckforward150_dino1127",
+  "battery": {
+    "battery_mass_kg": 0.103,
+    "battery_center_trunk_m": [
+      -0.0010365188121202545,
+      0.005405199949715716,
+      0.014786521387126253
+    ],
+    "battery_dimensions_m": [
+      0.033,
+      0.074,
+      0.025
+    ],
+    "mounting_front_x_m": 0.01546926898509264,
+    "rearward_offset_m": 0.01,
+    "mounting_bottom_z_m": 0.002449999982491135,
+    "yaw_correction_deg": 90,
+    "shape": "box",
+    "com_assumption": "CAD battery mesh uniform density, 103 g measured mass",
+    "inertia_approximation": "CAD battery mesh uniform density",
+    "dimensions_axes": "trunk X fore-aft, Y lateral, Z vertical"
+  },
+  "training_tag": "u1m6_backlash_board10mm",
+  "joint_speed_penalty_enabled": true,
+  "home_selection": {
+    "qualified_frames": 19632,
+    "checked_frames": 24000,
+    "stable_window_seconds": 0.5,
+    "tail_home_centered": true,
+    "ground_clearance_adjustment_m": 0.0006568313740982721
+  },
+  "reward_overrides": {
+    "linear_velocity_weight": 3.0,
+    "linear_velocity_std": 0.2,
+    "walking_hip_roll_std": 0.07,
+    "servo_overspeed_weight_scale": 1.0,
+    "pose_weight": 1.0,
+    "short_air_time_penalty_weight": -5.0,
+    "command_standstill_penalty_weight": -1.0,
+    "standstill_min_progress_ratio": 0.2,
+    "standstill_grace_period_s": 0.5
+  },
+  "model_source": {
+    "urdf": "source_model.urdf",
+    "sha256": "d9e1686fa64e3c80391944d5cfd71c003bfdb3bb504566721fbf532864d660e9",
+    "dynamics": "Prior training inertials, approximate for replacement parts; lower neck mass properties mirrored laterally."
+  },
+  "home_alignment": "duck_hip_roll_5_2",
+  "home_adjustment_20261116": {
+    "changes": {
+      "left_ankle": {
+        "old_deg": -40.04816229717542,
+        "new_deg": -35.04816229717542
+      },
+      "right_ankle": {
+        "old_deg": 41.066803066438844,
+        "new_deg": 36.066803066438844
+      },
+      "left_hip_pitch": {
+        "old_deg": -20.19316912074485,
+        "new_deg": -25.19316912074485
+      },
+      "right_hip_pitch": {
+        "old_deg": 20.564731411593545,
+        "new_deg": 25.564731411593545
+      }
+    },
+    "height_shift_m": 0.001187433452647504,
+    "foot_clearance_after_m": [
+      0.00024386417137150444,
+      0.0002000000000000001
+    ]
+  },
+  "neck_home_selection_20261116": {
+    "new_deg": -2.5,
+    "source": "User requested reverting neck to previous -2.5deg; current hip30/ankle30 retained",
+    "tested_cases": 9,
+    "passed_cases": 4,
+    "fixed_target_hold_seconds": 15,
+    "initial_joint_noise_deg": 1,
+    "initial_root_pitch_noise_deg": 1,
+    "status": "partial_success_in_previous_perturbation_test",
+    "report_log": "outputs/unirex_ankle30_neck_candidates_20261116.log",
+    "hardware_validated": false
+  },
+  "home_adjustment_ankle30": {
+    "changes_deg": {
+      "left_ankle": [
+        -35.04816229717542,
+        -30.048162297175423
+      ],
+      "right_ankle": [
+        36.066803066438844,
+        31.06680306643884
+      ],
+      "left_hip_pitch": [
+        -25.19316912074485,
+        -30.19316912074485
+      ],
+      "right_hip_pitch": [
+        25.564731411593545,
+        30.564731411593545
+      ]
+    },
+    "height_shift_m": 0.0006971953270361217,
+    "foot_clearance_m": [
+      0.000290325813663029,
+      0.00019999999999999998
+    ]
+  },
+  "neck_home_selection_history": [
+    {
+      "old_deg": -12.68894956267856,
+      "new_deg": -2.5,
+      "fixed_target_hold_seconds": 15,
+      "tested_cases": 9,
+      "passed_cases": 9,
+      "initial_joint_noise_deg": 1,
+      "initial_root_pitch_noise_deg": 1,
+      "hardware_validated": false
+    },
+    {
+      "new_deg": -7.5,
+      "fixed_target_hold_seconds": 15,
+      "tested_cases": 9,
+      "passed_cases": 9,
+      "initial_joint_noise_deg": 1,
+      "initial_root_pitch_noise_deg": 1,
+      "max_tilt_deg": 3.45723032951355,
+      "max_final_mean_tilt_deg": 3.1089119911193848,
+      "hardware_validated": false
+    }
+  ],
+  "tail_coupling": {
+    "passive_tail_hinge_1": 0.3333333333333333,
+    "passive_tail_hinge_2": 0.3333333333333333,
+    "passive_tail_hinge_3": 0.3333333333333333
+  },
+  "recovery_collision": {
+    "trunk_meshes": {
+      "trunk_underside_collision": "trunk_underside_collision.stl",
+      "trunk_lower_brace_collision": "trunk_lower_brace_collision.stl",
+      "trunk_chest_shell_collision": "trunk_chest_shell_collision.stl",
+      "trunk_tail_base_collision": "trunk_tail_base_collision.stl",
+      "trunk_battery_collision": "trunk_battery_collision.stl"
+    },
+    "assembly_excludes": [
+      [
+        "neck_pitch",
+        "head_roll"
+      ],
+      [
+        "neck_pitch",
+        "link_mouth_pitch"
+      ]
+    ]
+  },
+  "recovery_neck_command_limits_rad": [
+    -0.6543081684383796,
+    0.916488158356517
+  ],
+  "recovery_overspeed_threshold_rad_s": 7.0,
+  "mouth_tip_local_m": [
+    0.027255454767103487,
+    0.06630353228403946,
+    -0.037954885456636576
+  ],
+  "sitstand_neck_coordinate_sign": -1,
+  "neck_zero_reference": {
+    "definition": "Neck root to head_pitch pivot vertical in trunk sagittal plane at q=0.",
+    "old_zero_forward_tilt_deg": 7.510903447545873,
+    "new_q_equals_old_q_plus_rad": 0.1310899949590687,
+    "previous_joint_settings": {
+      "home_rad": -0.37836187878623606,
+      "range_rad": [
+        -0.7853981633974483,
+        2.6179938779914944
+      ],
+      "source_range_rad": [
+        -1.0472,
+        1.5708
+      ],
+      "limit_override_rad": [
+        -0.7853981633974483,
+        2.6179938779914944
+      ]
+    }
+  },
+  "zero_reference": {
+    "definition": "Trunk upright, thigh/shank pivot lines vertical in side view, soles horizontal, neck root to head-pitch pivot vertical, head-pitch to head-yaw pivot vertical. All actuated joint values zero. Mouth closed.",
+    "new_q_equals_old_q_minus_rad": {
+      "left_hip_roll": -0.08726052211307468,
+      "left_hip_pitch": -0.014491739066031729,
+      "left_knee": -0.0144917390661605,
+      "left_ankle": -7.976007413812838e-07,
+      "right_hip_roll": 0.08727162881964506,
+      "right_hip_pitch": 0.014491706919013872,
+      "right_knee": 0.014491706918327555,
+      "right_ankle": -3.365348760835009e-07,
+      "head_pitch": -0.04207887780075521
+    },
+    "home_selection": "Pending user selection; existing physical HOME retained as a reference."
+  },
+  "mass_reference": {
+    "total_mass_g": 772.0,
+    "battery_mass_g": 103,
+    "head_mass_g": 184.199,
+    "servo_count": 15,
+    "servo_mass_g": 22,
+    "measured_face_g": 11,
+    "measured_jaw_g": 12,
+    "density_source": "Original classified print mass properties; redistribute each measured assembly difference proportionally among its modeled printed parts. Servo masses and their attached bodies are retained.",
+    "outside_head_servo_count": 13,
+    "outside_head_PLA_equivalent_mass_g": 198.80067,
+    "outside_head_PLA_volume_cm3": 154.0406766660642,
+    "assumptions": [
+      "Print mass in each assembly is fitted to its batch weight, absorbing the hardware remainder into the existing print geometry.",
+      "This fitted value does not independently identify actual PLA material density or electronics location.",
+      "Face-shell open mesh volume is unreliable; measured 11 g overrides its density prediction.",
+      "All remaining classified non-servo solids treated as printed PLA as requested.",
+      "Uniform density within each solid approximates infill and internal servo material distribution.",
+      "The current head-plus-neck assembly is matched to the 229 g measurement; the electronics remainder uses the existing head electronics body COM.",
+      "Residual mass center and inertia use the previous local body distribution and are unmeasured.",
+      "Movable jaw remains a distinct 12 g link within the measured 165 g head."
+    ],
+    "residual_distributions": {
+      "head_unmodeled_remainder": {
+        "center_body_m": [
+          0.0104871,
+          0.00110012,
+          -0.00473755
+        ],
+        "unit_inertia_m2": [
+          [
+            0.0005167444113709675,
+            1.1956106086435273e-07,
+            1.9905726906633397e-05
+          ],
+          [
+            1.1956106086435263e-07,
+            0.00040270258636213485,
+            1.5498848948185335e-06
+          ],
+          [
+            1.9905726906633397e-05,
+            1.5498848948185333e-06,
+            0.000339946855739481
+          ]
+        ]
+      }
+    },
+    "head_neck_mass_g": 229.0,
+    "head_neck_measurements_2026_12_04_g": {
+      "shell_face_jaw": 60.0,
+      "neck_upper_connector": 3.2,
+      "servo_connectors_total": 15.0,
+      "neck_servos_each_assumed": 22.0,
+      "head_yaw_servo_assumed": 22.0,
+      "mouth_servo_assumed": 22.0,
+      "controller_boards_regulator_wiring_by_difference": 62.8
+    },
+    "head_neck_allocation": [
+      "Retain the prior 11 g face and 12 g jaw component masses and distribute the remaining shell mass by existing print masses.",
+      "Allocate 15 g over the existing servo connector parts, retaining the modeled neck-base print mass and assigning the remainder to the head servo support.",
+      "Represent the electronics remainder as a uniform 65 \u00d7 30 \u00d7 23 mm rectangular block with its own calculated inertia.",
+      "The nested legacy head_unmodeled_remainder records the older geometry prior; current electronics inertial is specified in MJCF."
+    ],
+    "whole_robot_scale_approx_g": 775.0,
+    "assembly_mass_updates_2026_12_04": {
+      "trunk_and_tail": {
+        "target_g": 150.0,
+        "servo_mass_g": 66.0,
+        "old_modeled_print_mass_g": 79.86287,
+        "new_modeled_print_mass_g": 84.0,
+        "print_mass_multiplier": 1.05180292
+      },
+      "left_leg_after_hip_yaw_servo": {
+        "target_g": 145.0,
+        "servo_mass_g": 88.0,
+        "old_modeled_print_mass_g": 55.167116,
+        "new_modeled_print_mass_g": 57.0,
+        "print_mass_multiplier": 1.03322422
+      },
+      "right_leg_after_hip_yaw_servo": {
+        "target_g": 145.0,
+        "servo_mass_g": 88.0,
+        "old_modeled_print_mass_g": 55.169344,
+        "new_modeled_print_mass_g": 57.0,
+        "print_mass_multiplier": 1.03318248
+      }
+    },
+    "legacy_effective_PLA_density_g_cm3": 1.239932231757575,
+    "assembly_mass_boundary": "Leg assemblies start at the hip-yaw output connector. Both hip-yaw servo housings and the tail servo stay in the trunk-and-tail group. The component weights sum to 772 g."
+  },
+  "velocity_overspeed_threshold_rad_s": 7.0,
+  "recovery_actuator_adapter": "unirex_u1.py",
+  "velocity_actuator_adapter": "unirex_u1.py",
+  "turn_training": "yaw_relaxed_linear",
+  "duck_backlash": true,
+  "default_biased_backlash": true,
+  "head_electronics_mount": {
+    "shape": "box",
+    "size_m": [
+      0.065,
+      0.03,
+      0.023
+    ],
+    "mass_kg": 0.0628,
+    "center_in_head_roll_m": [
+      0.024049050042065246,
+      -2.314336597919464e-07,
+      -0.013369733503371548
+    ],
+    "quaternion_in_head_roll_wxyz": [
+      0.6432818775728921,
+      0.0,
+      0.7656294312435322,
+      0.0
+    ],
+    "support_surface": "outward upper facet of the main head-yaw servo housing in unirex_cad_head_link.stl",
+    "support_plane_normal_in_head_roll": [
+      0.9850310761108099,
+      0.0,
+      -0.17237685197258915
+    ],
+    "support_plane_offset_m": 0.01449369421540189,
+    "fore_aft_offset_m": [
+      -0.01,
+      0.02
+    ]
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "status": "provisional_simulation_profile",
+  "home_source": "User reverted neck HOME to -2.5deg, hips about30deg and ankles about30deg retained. Nominal stand passed, perturbation test previously only4/9; not validated as robust fixed-target home. Joint HOME retained on new CAD; root attitude and height re-aligned.",
+  "limits_source": "User-specified leg travel 2026-11-10: hip pitch \u00b190\u00b0, knee forward 0\u2013120\u00b0, ankle \u00b160\u00b0 (user revised 2026-11-10) relative to URDF joint zero; other joint ranges retained. Not hardware encoder calibration or full-link collision certification. Hip yaw/roll matched to reference MicroDuck M4/Kp15 model on 2026-11-10. Recovery-only trial: bilateral hip pitch \u00b1120\u00b0 per operator. Recovery trial: forward neck_pitch to -150 degrees, backward end +45 degrees.",
+  "base_position_m": [
+    0,
+    0,
+    0.14753848499879135
+  ],
+  "reset_height_offset_m": [
+    -0.0025,
+    0.0025
+  ],
+  "joints": {
+    "neck_pitch": {
+      "home_rad": -0.04363323129985824,
+      "range_rad": [
+        -2.6179938779914944,
+        0.7853981633974483
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.0472
+      ],
+      "limit_override_rad": [
+        -2.6179938779914944,
+        0.7853981633974483
+      ]
+    },
+    "head_pitch": {
+      "home_rad": -0.025026127696037292,
+      "range_rad": [
+        -0.7853981633974483,
+        0.7853981633974483
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.5708
+      ]
+    },
+    "head_yaw": {
+      "home_rad": -0.012630852870643139,
+      "range_rad": [
+        -1.5707963267948966,
+        1.5707963267948966
+      ],
+      "source_range_rad": [
+        -2.96706,
+        2.96706
+      ]
+    },
+    "head_roll": {
+      "home_rad": 0.0,
+      "range_rad": [
+        -0.3490658503988659,
+        0.3490658503988659
+      ],
+      "source_range_rad": [
+        -0.436332,
+        0.436332
+      ],
+      "enabled": false
+    },
+    "mouth_pitch": {
+      "home_rad": 0.0,
+      "range_rad": [
+        0.0,
+        0.3490658503988659
+      ],
+      "source_range_rad": [
+        0.0,
+        0.41887902
+      ],
+      "enabled": false
+    },
+    "left_hip_yaw": {
+      "home_rad": -0.004583804868161678,
+      "range_rad": [
+        -0.436332,
+        0.523599
+      ],
+      "source_range_rad": [
+        -0.52359878,
+        0.61086524
+      ]
+    },
+    "left_hip_roll": {
+      "home_rad": -0.09075712110370514,
+      "range_rad": [
+        -0.383972,
+        0.383972
+      ],
+      "source_range_rad": [
+        -0.383972,
+        0.383972
+      ]
+    },
+    "left_hip_pitch": {
+      "home_rad": -0.526970212768479,
+      "range_rad": [
+        -2.0943951023931953,
+        2.0943951023931953
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "limit_override_rad": [
+        -2.0943951023931953,
+        2.0943951023931953
+      ]
+    },
+    "left_knee": {
+      "home_rad": -1.0054429769515991,
+      "range_rad": [
+        -2.0943951023931953,
+        0.0
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "limit_override_rad": [
+        -2.0943951023931953,
+        0.0
+      ],
+      "limit_override_source": "User specified forward flexion 0\u2013120 degrees, 2026-11-10; original URDF range retained separately."
+    },
+    "left_ankle": {
+      "home_rad": -0.524439366259334,
+      "range_rad": [
+        -1.0471975511965976,
+        1.0471975511965976
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.5708
+      ]
+    },
+    "right_hip_yaw": {
+      "home_rad": 0.007125551346689463,
+      "range_rad": [
+        -0.523599,
+        0.436332
+      ],
+      "source_range_rad": [
+        -0.61086524,
+        0.52359878
+      ]
+    },
+    "right_hip_roll": {
+      "home_rad": 0.09075712110370514,
+      "range_rad": [
+        -0.383972,
+        0.383972
+      ],
+      "source_range_rad": [
+        -0.383972,
+        0.383972
+      ]
+    },
+    "right_hip_pitch": {
+      "home_rad": 0.5334551981200415,
+      "range_rad": [
+        -2.0943951023931953,
+        2.0943951023931953
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "limit_override_rad": [
+        -2.0943951023931953,
+        2.0943951023931953
+      ]
+    },
+    "right_knee": {
+      "home_rad": 1.0295374393463135,
+      "range_rad": [
+        0.0,
+        2.0943951023931953
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.5708
+      ],
+      "limit_override_rad": [
+        0.0,
+        2.0943951023931953
+      ],
+      "limit_override_source": "User specified forward flexion 0\u2013120 degrees, 2026-11-10; original URDF range retained separately."
+    },
+    "right_ankle": {
+      "home_rad": 0.5422180015780285,
+      "range_rad": [
+        -1.0471975511965976,
+        1.0471975511965976
+      ],
+      "source_range_rad": [
+        -1.5708,
+        1.5708
+      ]
+    },
+    "tail_yaw": {
+      "home_rad": 0.0,
+      "range_rad": [
+        -0.5235987755982988,
+        0.5235987755982988
+      ],
+      "source_range_rad": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "base_quaternion_wxyz": [
+    0.999736458719039,
+    0.0016747408478232921,
+    0.022895564635087212,
+    -3.8354245255284674e-05
+  ],
+  "tail_swing": {
+    "enabled": true,
+    "amplitude_rad": 0.2617993877991494,
+    "frequency_hz": 0.8,
+    "position_std_rad": 0.1,
+    "velocity_std_rad_s": 0.8,
+    "reward_weight": 0.3
+  },
+  "model_revision": "battery140_yaw90_back10mm_sole_tail_limits_20261109_speedpenalty8_learnedhome_hip90_knee120_ankle60_duckhips_sole5deg_v2_duckhome52_ankleminus5_hipplus5_neckm2p5_ankle30_hip30_neckm7p5_neck_restore_m2p5_cad20261120_legacyzero_linkedtail_assembledfoot_recovery_hip120_neckforward150",
+  "battery": {
+    "battery_mass_kg": 0.14,
+    "battery_center_trunk_m": [
+      -0.00103073101490736,
+      0.005112522281706333,
+      0.014949999982491136
+    ],
+    "battery_dimensions_m": [
+      0.033,
+      0.074,
+      0.025
+    ],
+    "mounting_front_x_m": 0.01546926898509264,
+    "rearward_offset_m": 0.01,
+    "mounting_bottom_z_m": 0.002449999982491135,
+    "yaw_correction_deg": 90,
+    "shape": "box",
+    "com_assumption": "geometric_center_unmeasured",
+    "inertia_approximation": "uniform_cuboid",
+    "dimensions_axes": "trunk X fore-aft, Y lateral, Z vertical"
+  },
+  "training_tag": "battery140_74x33x25_sole5deg_speed8w1_hip30_ankle30_neckm2p5_pose1_shortair5_stall1_cad20261120_legacyzero_linkedtail_assembledfoot_recovery_hip120_neckforward150_recovery_speed8",
+  "joint_speed_penalty_enabled": true,
+  "home_selection": {
+    "checkpoint": "/home/ubuntu/zj/Uniduck/microduck_rl/logs/rsl_rl/velocity_unirex_s288_kp15_kd0_m4_github_reward_fixed_mouth_roll_tail_swing/2026-11-09_23-26-50_unirex14_crouch60_neck16_lean2_tailswing_battery104_yaw90_back10mm_solemesh_taillimits_20261109_232645_493081/model_4999.pt",
+    "qualified_frames": 19632,
+    "checked_frames": 24000,
+    "stable_window_seconds": 0.5,
+    "tail_home_centered": true,
+    "ground_clearance_adjustment_m": 0.0006568313740982721
+  },
+  "reward_overrides": {
+    "linear_velocity_weight": 3.0,
+    "linear_velocity_std": 0.2,
+    "walking_hip_roll_std": 0.07,
+    "servo_overspeed_weight_scale": 1.0,
+    "pose_weight": 1.0,
+    "short_air_time_penalty_weight": -5.0,
+    "command_standstill_penalty_weight": -1.0,
+    "standstill_min_progress_ratio": 0.2,
+    "standstill_grace_period_s": 0.5
+  },
+  "model_source": {
+    "original_urdf": "/home/ubuntu/zj/Uniduck/Unirex/unirex_description/unirax_description/dinosaur.urdf",
+    "urdf": "source_model.urdf",
+    "sha256": "d9e1686fa64e3c80391944d5cfd71c003bfdb3bb504566721fbf532864d660e9"
+  },
+  "home_alignment": "duck_hip_roll_5_2",
+  "home_adjustment_20261116": {
+    "changes": {
+      "left_ankle": {
+        "old_deg": -40.04816229717542,
+        "new_deg": -35.04816229717542
+      },
+      "right_ankle": {
+        "old_deg": 41.066803066438844,
+        "new_deg": 36.066803066438844
+      },
+      "left_hip_pitch": {
+        "old_deg": -20.19316912074485,
+        "new_deg": -25.19316912074485
+      },
+      "right_hip_pitch": {
+        "old_deg": 20.564731411593545,
+        "new_deg": 25.564731411593545
+      }
+    },
+    "height_shift_m": 0.001187433452647504,
+    "backup_model": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_model_updates/before_ankleminus5_hipplus5_20261116_202156",
+    "foot_clearance_after_m": [
+      0.00024386417137150444,
+      0.0002000000000000001
+    ]
+  },
+  "neck_home_selection_20261116": {
+    "new_deg": -2.5,
+    "source": "User requested reverting neck to previous -2.5deg; current hip30/ankle30 retained",
+    "tested_cases": 9,
+    "passed_cases": 4,
+    "fixed_target_hold_seconds": 15,
+    "initial_joint_noise_deg": 1,
+    "initial_root_pitch_noise_deg": 1,
+    "status": "partial_success_in_previous_perturbation_test",
+    "report_log": "outputs/unirex_ankle30_neck_candidates_20261116.log",
+    "hardware_validated": false
+  },
+  "home_adjustment_ankle30": {
+    "changes_deg": {
+      "left_ankle": [
+        -35.04816229717542,
+        -30.048162297175423
+      ],
+      "right_ankle": [
+        36.066803066438844,
+        31.06680306643884
+      ],
+      "left_hip_pitch": [
+        -25.19316912074485,
+        -30.19316912074485
+      ],
+      "right_hip_pitch": [
+        25.564731411593545,
+        30.564731411593545
+      ]
+    },
+    "height_shift_m": 0.0006971953270361217,
+    "backup_model": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_model_updates/before_ankle30_hip30_20261116_203605",
+    "foot_clearance_m": [
+      0.000290325813663029,
+      0.00019999999999999998
+    ]
+  },
+  "neck_home_selection_history": [
+    {
+      "old_deg": -12.68894956267856,
+      "new_deg": -2.5,
+      "report": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_neck_scan_20261116/robustness.json",
+      "fixed_target_hold_seconds": 15,
+      "tested_cases": 9,
+      "passed_cases": 9,
+      "initial_joint_noise_deg": 1,
+      "initial_root_pitch_noise_deg": 1,
+      "backup_model": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_model_updates/before_neck_m2p5_20261116_203320",
+      "hardware_validated": false
+    },
+    {
+      "new_deg": -7.5,
+      "report": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_ankle30_neck_scan_20261116/robustness.json",
+      "fixed_target_hold_seconds": 15,
+      "tested_cases": 9,
+      "passed_cases": 9,
+      "initial_joint_noise_deg": 1,
+      "initial_root_pitch_noise_deg": 1,
+      "max_tilt_deg": 3.45723032951355,
+      "max_final_mean_tilt_deg": 3.1089119911193848,
+      "hardware_validated": false
+    }
+  ],
+  "tail_coupling": {
+    "passive_tail_hinge_1": 0.3333333333333333,
+    "passive_tail_hinge_2": 0.3333333333333333,
+    "passive_tail_hinge_3": 0.3333333333333333
+  },
+  "recovery_collision": {
+    "trunk_meshes": {
+      "trunk_underside_collision": "trunk_underside_collision.stl",
+      "trunk_lower_brace_collision": "trunk_lower_brace_collision.stl",
+      "trunk_chest_shell_collision": "trunk_chest_shell_collision.stl",
+      "trunk_tail_base_collision": "trunk_tail_base_collision.stl",
+      "trunk_battery_collision": "trunk_battery_collision.stl"
+    },
+    "assembly_excludes": [
+      [
+        "neck_pitch",
+        "head_roll"
+      ],
+      [
+        "neck_pitch",
+        "link_mouth_pitch"
+      ]
+    ]
+  },
+  "recovery_neck_command_limits_rad": [
+    -0.7853981633974483,
+    0.7853981633974483
+  ],
+  "recovery_overspeed_threshold_rad_s": 8.0,
+  "duck_backlash": true
+}

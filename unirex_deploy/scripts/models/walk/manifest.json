@@ -1,0 +1,13 @@
+{
+  "robot": "unirex_s288",
+  "contract": "unirex_tail_phase_63d_v1",
+  "checkpoint": "checkpoints/velocity/model_4999.pt",
+  "checkpoint_sha256": "c43f59b44db9e80893fc6b970c5a8101bac8f5b73c3c78ceb9bb9ec880a365b5",
+  "policy_file": "policy.onnx",
+  "config_file": "robot_config.json",
+  "onnx_sha256": "10c8a21587eb7ef9d9519cc28c1a5e333f0611a32fdb76443280b2d18edd76c0",
+  "config_sha256": "c166c2089d5b8511482ddc7cf6969803b1445954f79ddb15aafb72e1d9136914",
+  "normalization": "embedded_by_official_exporter",
+  "calibration_file": "calibration.json",
+  "calibration_sha256": "6ed249382142b62f14a4349ef4553fc84076357e2e33c0537cccf5d70c9464b7"
+}

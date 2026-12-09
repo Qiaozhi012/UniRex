@@ -1,0 +1,58 @@
+{
+  "neck_pitch": {
+    "sign": -1,
+    "offset_rad": 0.165996561
+  },
+  "head_pitch": {
+    "sign": 1,
+    "offset_rad": 0.007172218
+  },
+  "head_yaw": {
+    "sign": 1,
+    "offset_rad": -1e-09
+  },
+  "left_hip_yaw": {
+    "sign": 1,
+    "offset_rad": 0.0
+  },
+  "left_hip_roll": {
+    "sign": 1,
+    "offset_rad": 7.8e-08
+  },
+  "left_hip_pitch": {
+    "sign": 1,
+    "offset_rad": 0.014492123
+  },
+  "left_knee": {
+    "sign": 1,
+    "offset_rad": 0.014491567
+  },
+  "left_ankle": {
+    "sign": 1,
+    "offset_rad": -0.034905787
+  },
+  "right_hip_yaw": {
+    "sign": 1,
+    "offset_rad": 0.0
+  },
+  "right_hip_roll": {
+    "sign": 1,
+    "offset_rad": 8e-09
+  },
+  "right_hip_pitch": {
+    "sign": 1,
+    "offset_rad": -0.014492123
+  },
+  "right_knee": {
+    "sign": 1,
+    "offset_rad": -0.014491703
+  },
+  "right_ankle": {
+    "sign": 1,
+    "offset_rad": 0.034906585
+  },
+  "tail_yaw": {
+    "sign": 1,
+    "offset_rad": -0.0
+  }
+}

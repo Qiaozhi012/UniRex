@@ -1,0 +1,14 @@
+{
+  "robot": "unirex_s288",
+  "contract": "unirex_tail_phase_63d_v1",
+  "checkpoint": "checkpoints/velstand/model_3999.pt",
+  "checkpoint_sha256": "0b45c8edde821aed16002c27ada26427e6743e24765bb9b583ec04f34abf7403",
+  "policy_file": "policy.onnx",
+  "config_file": "robot_config.json",
+  "onnx_sha256": "b01bf4d6e0c5286ab87e7e3ab2662e31df03574f4bb9d4760d210038bdda24e9",
+  "config_sha256": "c166c2089d5b8511482ddc7cf6969803b1445954f79ddb15aafb72e1d9136914",
+  "normalization": "embedded_by_official_exporter",
+  "policy_task": "UniRex-VelStand-v7",
+  "calibration_file": "calibration.json",
+  "calibration_sha256": "129ca824fb7c02560c39b2a6e4905156f81e9bf947746aaa811ce919c9c9da71"
+}

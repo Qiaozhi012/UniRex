@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "robot": "unirex_s288",
+  "joint_order": [
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle",
+    "tail_yaw"
+  ],
+  "joint_to_motor_id": {
+    "head_yaw": 1,
+    "head_pitch": 2,
+    "neck_pitch": 3,
+    "tail_yaw": 4,
+    "left_hip_yaw": 5,
+    "left_hip_roll": 6,
+    "left_hip_pitch": 7,
+    "left_knee": 8,
+    "left_ankle": 9,
+    "right_hip_yaw": 10,
+    "right_hip_roll": 11,
+    "right_hip_pitch": 12,
+    "right_knee": 13,
+    "right_ankle": 14
+  },
+  "home_rad": {
+    "neck_pitch": -0.04363323129985824,
+    "head_pitch": -0.025026127696037292,
+    "head_yaw": -0.012630852870643139,
+    "left_hip_yaw": -0.004583804868161678,
+    "left_hip_roll": -0.09075712110370514,
+    "left_hip_pitch": -0.526970212768479,
+    "left_knee": -1.0054429769515991,
+    "left_ankle": -0.524439366259334,
+    "right_hip_yaw": 0.007125551346689463,
+    "right_hip_roll": 0.09075712110370514,
+    "right_hip_pitch": 0.5334551981200415,
+    "right_knee": 1.0295374393463135,
+    "right_ankle": 0.5422180015780285,
+    "tail_yaw": 0.0
+  },
+  "joint_limits_rad": {
+    "neck_pitch": [
+      -2.6179938779914944,
+      0.7853981633974483
+    ],
+    "head_pitch": [
+      -0.7853981633974483,
+      0.7853981633974483
+    ],
+    "head_yaw": [
+      -1.5707963267948966,
+      1.5707963267948966
+    ],
+    "left_hip_yaw": [
+      -0.436332,
+      0.523599
+    ],
+    "left_hip_roll": [
+      -0.383972,
+      0.383972
+    ],
+    "left_hip_pitch": [
+      -2.0943951023931953,
+      2.0943951023931953
+    ],
+    "left_knee": [
+      -2.0943951023931953,
+      0.0
+    ],
+    "left_ankle": [
+      -1.0471975511965976,
+      1.0471975511965976
+    ],
+    "right_hip_yaw": [
+      -0.523599,
+      0.436332
+    ],
+    "right_hip_roll": [
+      -0.383972,
+      0.383972
+    ],
+    "right_hip_pitch": [
+      -2.0943951023931953,
+      2.0943951023931953
+    ],
+    "right_knee": [
+      0.0,
+      2.0943951023931953
+    ],
+    "right_ankle": [
+      -1.0471975511965976,
+      1.0471975511965976
+    ],
+    "tail_yaw": [
+      -0.5235987755982988,
+      0.5235987755982988
+    ]
+  },
+  "observation_size": 63,
+  "observation_names": "base_ang_vel,projected_gravity,joint_pos,joint_vel,actions,command,head_command,body_command,tail_phase",
+  "policy_dt_s": 0.02,
+  "action_scale": 1.0,
+  "position_source": "rotor",
+  "tail_frequency_hz": 0.8,
+  "tail_contract": {
+    "version": "unirex_tail_phase_v1",
+    "actor_width": 63,
+    "joint_names": [
+      "neck_pitch",
+      "passive_neck_pitch_backlash",
+      "head_pitch",
+      "passive_head_pitch_backlash",
+      "head_yaw",
+      "passive_head_yaw_backlash",
+      "left_hip_yaw",
+      "passive_left_hip_yaw_backlash",
+      "left_hip_roll",
+      "passive_left_hip_roll_backlash",
+      "left_hip_pitch",
+      "passive_left_hip_pitch_backlash",
+      "left_knee",
+      "passive_left_knee_backlash",
+      "left_ankle",
+      "passive_left_ankle_backlash",
+      "right_hip_yaw",
+      "passive_right_hip_yaw_backlash",
+      "right_hip_roll",
+      "passive_right_hip_roll_backlash",
+      "right_hip_pitch",
+      "passive_right_hip_pitch_backlash",
+      "right_knee",
+      "passive_right_knee_backlash",
+      "right_ankle",
+      "passive_right_ankle_backlash",
+      "tail_yaw",
+      "passive_tail_yaw_backlash",
+      "passive_tail_hinge_1",
+      "passive_tail_hinge_2",
+      "passive_tail_hinge_3"
+    ],
+    "policy_dt_s": 0.02,
+    "frequency_hz": 0.8,
+    "amplitude_rad": 0.2617993877991494,
+    "position_std_rad": 0.1,
+    "velocity_std_rad_s": 0.8,
+    "reward_weight": 0.3
+  },
+  "model_profile_sha256": "b78c48fc12fe95ffb61a2a09a877d37c12eb1d6fba2ffc4232d6ec6fac308edc",
+  "tail_coupling": {
+    "passive_tail_hinge_1": 0.3333333333333333,
+    "passive_tail_hinge_2": 0.3333333333333333,
+    "passive_tail_hinge_3": 0.3333333333333333
+  },
+  "deployment_coordinate_shift_rad": {},
+  "training_home_rad": {
+    "neck_pitch": -0.04363323129985824,
+    "head_pitch": -0.025026127696037292,
+    "head_yaw": -0.012630852870643139,
+    "left_hip_yaw": -0.004583804868161678,
+    "left_hip_roll": -0.09075712110370514,
+    "left_hip_pitch": -0.526970212768479,
+    "left_knee": -1.0054429769515991,
+    "left_ankle": -0.524439366259334,
+    "right_hip_yaw": 0.007125551346689463,
+    "right_hip_roll": 0.09075712110370514,
+    "right_hip_pitch": 0.5334551981200415,
+    "right_knee": 1.0295374393463135,
+    "right_ankle": 0.5422180015780285,
+    "tail_yaw": 0.0
+  },
+  "actuator": {
+    "model": "m6",
+    "training_model": "M6 + U1",
+    "kp_sdk": 1.171875e-05,
+    "kd_sdk": 0.0,
+    "gear_ratio": 288.35,
+    "effort_limit_nm": 0.6,
+    "training_effort_limit_nm": 0.572,
+    "fit_sha256": "4396324e24d5a46368794ec140becbe643e992282c6af8484d80e85470c8af6f"
+  }
+}
