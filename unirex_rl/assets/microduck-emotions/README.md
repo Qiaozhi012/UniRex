@@ -82,8 +82,8 @@ a tap on D-pad Up switches the pad to *emotion mode*, where each button plays on
 see the `pad` column); and the daemon's **cue port** (TCP 7777) plays any of them from a script:
 
 ```python
-import json, socket
-s = socket.create_connection(("192.168.1.29", 7777)); s.sendall(json.dumps({"express": "yes"}).encode() + b"\n")
+import json, os, socket
+s = socket.create_connection((os.environ["MICRODUCK_HOST"], 7777)); s.sendall(json.dumps({"express": "yes"}).encode() + b"\n")
 print(s.recv(4096))  # {"ok": true, "duration": 1.5}
 ```
 

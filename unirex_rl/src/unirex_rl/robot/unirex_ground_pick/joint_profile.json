@@ -252,7 +252,7 @@
   "training_tag": "battery140_74x33x25_sole5deg_speed8w1_hip30_ankle30_neckm2p5_pose1_shortair5_stall1_cad20261120_legacyzero_linkedtail_assembledfoot_recovery_hip120_neckforward150_recovery_speed8",
   "joint_speed_penalty_enabled": true,
   "home_selection": {
-    "checkpoint": "/home/ubuntu/zj/Uniduck/microduck_rl/logs/rsl_rl/velocity_unirex_s288_kp15_kd0_m4_github_reward_fixed_mouth_roll_tail_swing/2026-11-09_23-26-50_unirex14_crouch60_neck16_lean2_tailswing_battery104_yaw90_back10mm_solemesh_taillimits_20261109_232645_493081/model_4999.pt",
+    "checkpoint": "model_4999.pt",
     "qualified_frames": 19632,
     "checked_frames": 24000,
     "stable_window_seconds": 0.5,
@@ -271,7 +271,7 @@
     "standstill_grace_period_s": 0.5
   },
   "model_source": {
-    "original_urdf": "/home/ubuntu/zj/Uniduck/Unirex/unirex_description/unirax_description/dinosaur.urdf",
+    "original_urdf": "dinosaur.urdf",
     "urdf": "source_model.urdf",
     "sha256": "d9e1686fa64e3c80391944d5cfd71c003bfdb3bb504566721fbf532864d660e9"
   },
@@ -296,7 +296,7 @@
       }
     },
     "height_shift_m": 0.001187433452647504,
-    "backup_model": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_model_updates/before_ankleminus5_hipplus5_20261116_202156",
+    "backup_model": "before_ankleminus5_hipplus5_20261116_202156",
     "foot_clearance_after_m": [
       0.00024386417137150444,
       0.0002000000000000001
@@ -334,7 +334,7 @@
       ]
     },
     "height_shift_m": 0.0006971953270361217,
-    "backup_model": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_model_updates/before_ankle30_hip30_20261116_203605",
+    "backup_model": "before_ankle30_hip30_20261116_203605",
     "foot_clearance_m": [
       0.000290325813663029,
       0.00019999999999999998
@@ -344,18 +344,18 @@
     {
       "old_deg": -12.68894956267856,
       "new_deg": -2.5,
-      "report": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_neck_scan_20261116/robustness.json",
+      "report": "robustness.json",
       "fixed_target_hold_seconds": 15,
       "tested_cases": 9,
       "passed_cases": 9,
       "initial_joint_noise_deg": 1,
       "initial_root_pitch_noise_deg": 1,
-      "backup_model": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_model_updates/before_neck_m2p5_20261116_203320",
+      "backup_model": "before_neck_m2p5_20261116_203320",
       "hardware_validated": false
     },
     {
       "new_deg": -7.5,
-      "report": "/home/ubuntu/zj/Uniduck/microduck_rl/outputs/unirex_ankle30_neck_scan_20261116/robustness.json",
+      "report": "robustness.json",
       "fixed_target_hold_seconds": 15,
       "tested_cases": 9,
       "passed_cases": 9,

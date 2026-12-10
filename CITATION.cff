@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use UniRex in your work, cite this repository and specify the revision used."
+title: "UniRex: An Open-Source Bipedal Dinosaur Robot Powered by 15 Unitree S288 Servos"
+type: software
+authors:
+  - name: "UniRex Project Contributors"
+repository-code: "https://github.com/Qiaozhi012/UniRex"

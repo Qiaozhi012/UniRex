@@ -1,4 +1,5 @@
 # 软件安装与首次运行
+[English](install.en.md)
 
 ## 训练工作站
 

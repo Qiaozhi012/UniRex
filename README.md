@@ -1,25 +1,30 @@
 # UniRex
 
-UniRex 是面向双足运动控制研究的小型恐龙形态机器人。双腿各有 5 个主动关节，头颈和尾部共有 4 个策略控制关节，嘴部由独立通道控制。训练端使用 MuJoCo 与 mjlab，在工作站上完成策略训练、回放和 ONNX 导出；部署端使用 Radxa、板载姿态估计和 S288 执行器完成闭环控制。
+**An Open-Source Bipedal Dinosaur Robot Powered by 15 Unitree S288 Servos**
 
-## 项目内容
+[简体中文](README_CN.md)
 
-| 模块 | 内容 |
+UniRex is a small bipedal robot designed for reproducible locomotion research. Each leg has five active joints. Four policy-controlled joints articulate the head, neck and tail. The mouth uses a separate calibrated servo channel.
+
+The software connects MuJoCo and mjlab training to normalized ONNX policy execution on Radxa. The repository provides the simulation model, training tasks, baseline checkpoints, board-side servo and IMU interfaces, and calibration tools.
+
+| Parameter | Candidate configuration |
 |---|---|
-| [硬件与物料](docs/hardware.md) | 主要物料、关节编号、板卡安装参考 |
-| [安装教程](docs/install.md) | 工作站环境、Radxa 软件安装与首次上电检查 |
-| [强化学习](unirex_rl/README.md) | 772 g 动力学模型、训练任务、基准权重、仿真回放和策略导出 |
-| [实机部署](unirex_deploy/README.md) | ONNX 策略包、编码器标定、手柄控制和动作切换 |
-| [机器人描述](microrex-5deg-2/microrex-5deg-2) | URDF、连杆网格与可视化配置 |
+| Actuators | 15 Unitree S288 servos, including the mouth |
+| Baseline simulation mass | 772 g |
+| Physics step / policy rate | 5 ms / 50 Hz |
+| Baseline policy | 63 observations, 14 actions |
+| Onboard interfaces | S288 serial bus, LSM6DSV16X over I²C, optional Bluetooth gamepad |
+| Physical dimensions and electrical ratings | Pending hardware confirmation |
 
-## 运动能力
+VelStand combines velocity tracking and fall recovery. The gamepad controller also provides sit and stand transitions, a bending motion, head commands and mouth control. The clips below show simulation. Hardware acceptance and final policy selection are tracked for V1.0.
 
-VelStand 在同一策略中实现速度跟踪与跌倒恢复。手柄模式支持坐下、起立、弯腰、转头和嘴部开合。基准策略接收 63 维观测，以 50 Hz 输出 14 维关节动作。训练端另提供输出端编码器观测的行走任务和踢球仿真任务。
+[Walking](UniRex_policy_videos/01_velocity.mp4) · [Standing up](UniRex_policy_videos/02_standup.mp4) · [Fall recovery](UniRex_policy_videos/03_velstand.mp4) · [Sitting and standing](UniRex_policy_videos/04_sitstand.mp4) · [Bending](UniRex_policy_videos/05_ground_pick.mp4)
 
-**仿真演示**　[行走](UniRex_policy_videos/01_velocity.mp4) · [起身](UniRex_policy_videos/02_standup.mp4) · [行走中恢复](UniRex_policy_videos/03_velstand.mp4) · [坐站](UniRex_policy_videos/04_sitstand.mp4) · [弯腰](UniRex_policy_videos/05_ground_pick.mp4)
+| Start here | Resources |
+|---|---|
+| Build and operate | [Quick start](docs/quick-start.md) · [Installation](docs/install.en.md) · [Hardware and BOM](hardware/README.md) · [Assembly](assembly/README.md) · [Deployment](docs/deployment.md) |
+| Train and evaluate | [Training](docs/training.md) · [Checkpoints](unirex_rl/checkpoints/README.md) · [Simulation validation](sim2sim/README.md) |
+| Develop | [Joint mapping](docs/robot-model.md) · [Developer guide](docs/developer-guide.md) · [Contributing](CONTRIBUTING.md) |
 
-## 相关项目
-
-[MicroDuck S288](https://github.com/Qiaozhi012/microduck-s288) · [Unitree Qmini](https://github.com/unitreerobotics/Qmini) · [Unitree UniArmL1](https://github.com/unitreerobotics/UniArmL1)
-
-训练与部署软件的许可条款分别见 [训练模块许可证](unirex_rl/LICENSE) 和 [部署模块许可证](unirex_deploy/LICENSE)。
+This branch is the V1.0 release candidate. Final CAD and part-level BOM, validated wiring, firmware instructions and the release hardware acceptance record are pending. Current terms and attribution are documented per module. Cite the project and the revision used. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Citation](CITATION.cff) · [Release checklist](RELEASE_CHECKLIST.md)
