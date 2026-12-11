@@ -131,7 +131,7 @@ uv sync --locked --python 3.12
 运行以下命令进行速度跟踪训练：
 
 ```bash
-uv run unirex train velocity --num-envs 2048 --iterations 5000
+uv run unirex train velocity --num-envs 4096 --iterations 5000
 ```
 
 其中，`--num-envs` 为并行环境数量，`--iterations` 为训练迭代次数。训练结果保存在 `runs/` 目录下。
