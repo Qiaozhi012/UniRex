@@ -37,20 +37,3 @@ BOM 记录样机的 IMU 型号 LSM6DSV6XTR。仓库中的 [部署驱动](../unir
 | 整机打印零件 STL 包 | 待上传 |
 
 仓库已有的 [URDF 连杆网格](../microrex-5deg-2/microrex-5deg-2/meshes) 用于模型描述，整机制造文件在取得原始导出后补充下载入口。
-
-## 安装与关节编号
-
-1. 依据 [URDF 和连杆网格](../microrex-5deg-2/microrex-5deg-2) 核对左右侧与各关节轴向。
-2. 按下表配置总线 ID。左右腿均按照髋偏航、髋侧摆、髋俯仰、膝、踝的顺序排列。
-3. 固定头部电子组件并核对 IMU 安装方向。部署包默认航向安装偏移为 +90°。
-4. 支撑机身，按部署文档逐轴采集编码器零点并检查运动方向。
-
-| 部位 | 电机 ID |
-|---|---|
-| 嘴、头偏航、头俯仰、颈俯仰、尾偏航 | 依次为 0 至 4 |
-| 左腿 | 5 至 9 |
-| 右腿 | 10 至 14 |
-
-![头部电子组件位置](images/UniRex_head_electronics_location.png)
-
-[电子盒示意](images/UniRex_head_electronics_box.png) · [零位参考图](images/UniRex_board_zero.png) · [部署关节配置](../unirex_deploy/scripts/models/velstand/robot_config.json)
