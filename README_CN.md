@@ -9,30 +9,129 @@
 
 ## 项目简介
 
-UniRex 是一款基于Unitree S288 舵机开发的开源双足恐龙机器人。整机采用 15 个 S288 舵机作为关节驱动单元，将仿生机械结构与强化学习运动控制相结合，探索小型足式机器人的运动能力与开发潜力。
+UniRex 是一款基于宇树 Unitree S288 舵机开发的开源双足恐龙机器人，结合仿生机械结构与强化学习运动控制，支持双足行走、跌倒恢复及多种交互动作。整机采用 15 个 S288 舵机，其中 14 个用于运动策略控制，1 个用于嘴部独立控制。
 
-UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从机械结构、硬件组装、机器人模型、仿真训练到实机部署的完整开发流程。开发者可以通过开源资料自主搭建机器人，直接部署预训练运动策略，也可以根据自身需求开展机械结构改进、运动控制算法研究及机器人应用开发。
-
-通过开放完整的软硬件设计与开发工具链，UniRex 旨在降低足式机器人的研发与实践门槛，为机器人爱好者、科研人员、学生及开发者提供一个具有趣味性、实验性和可扩展性的机器人开发平台。
+本项目提供物料清单、机器人模型、强化学习训练代码、预训练模型及实机部署代码，旨在建立从机械设计、硬件组装、仿真训练到实机部署的完整开发流程。开发者可以使用预训练策略自主搭建和运行 UniRex，也可以开展运动控制算法研究及二次开发。
 
 ## 文档导航
 
-| 模块 | 文档入口 |
+| 模块 | 内容说明 |
 | --- | --- |
-| [项目简介](#项目简介) | 项目范围与控制流程。 |
-| [机械结构](docs/hardware.md) | 功能级物料清单、舵机编号和安装参考。 |
-| [安装教程](docs/install.md) | 工作站和 Radxa 环境、标定与初次检查。 |
-| [机器人模型](microrex-5deg-2/microrex-5deg-2) | ROS URDF、连杆网格及可视化配置。 |
-| [强化学习训练](unirex_rl/README.md) | 训练任务、基准权重、回放和 ONNX 导出。 |
-| [实机部署](unirex_deploy/README.md) | 策略包、离线校验和手柄操作。 |
-| [开发者指南](unirex_rl/src/unirex_rl/tasks) | 任务配置及奖励实现。 |
+| [机械结构](docs/hardware.md) | 物料清单（BOM）、制造文件及舵机编号 |
+| [安装教程](docs/hardware.md#安装与关节编号) | 机械安装与关节编号参考 |
+| [机器人模型](microrex-5deg-2/microrex-5deg-2) | URDF 模型及连杆网格 |
+| [强化学习训练](unirex_rl/README.md) | 训练任务、预训练权重、仿真回放及 ONNX 导出 |
+| [实机部署](unirex_deploy/README.md) | 关节标定、策略部署及手柄操作 |
+| [软件环境配置](docs/install.md) | 训练工作站及 Radxa 板端环境 |
+| [开发者参考](unirex_rl/src/unirex_rl/tasks) | 任务配置及奖励函数实现 |
 
 ## 快速开始
 
-在 Linux 工作站上，按 [安装指南](docs/install.md#训练工作站) 准备环境，然后从仓库根目录运行以下命令，在 MuJoCo 中回放随附的 VelStand 策略。
+按照以下步骤完成 UniRex 的硬件准备、组装、标定及实机部署。使用随附的预训练策略无需重新训练；自主训练为可选步骤。
+
+### 1. 物料准备与结构件打印
+
+根据 [物料清单（BOM）](docs/hardware.md) 准备舵机、主控板、通讯板、供电模块及装配配件。
+
+| 主要部件 | 规格 | 数量 |
+| --- | --- | ---: |
+| 舵机 | Unitree S288 | 15 |
+| 通讯板 | 宇树通讯板 | 1 |
+| 主控板 | Radxa ZERO 3W（2 GB） | 1 |
+| 电池 | NP-F550 | 1 |
+| 遥控器 | 蓝牙游戏手柄 | 1 |
+| 机械结构 | 3D 打印件 | 1 套 |
+
+整机 STEP 与 STL 打印文件的发布状态见 [制造文件](docs/hardware.md#整机制造文件)。目前制造文件尚待上传，请勿将 URDF 可视化网格直接视为生产文件。
+
+### 2. 舵机编号、整机组装与关节标定
+
+使用宇树官方电机调试助手设置舵机 ID，具体操作参见 [S288/J288 官方文档与下载中心](https://www.unitree.com/cn/download/DigitalServo/)。
+
+UniRex 的舵机 ID 分配如下：
+
+| ID | 对应部位 |
+| --- | --- |
+| 0 | 嘴部 |
+| 1 | 头部偏航 |
+| 2 | 头部俯仰 |
+| 3 | 颈部俯仰 |
+| 4 | 尾部偏航 |
+| 5–9 | 左腿 |
+| 10–14 | 右腿 |
+
+左右腿均按髋偏航、髋侧摆、髋俯仰、膝、踝的顺序编号。
+
+依据 [安装与关节编号](docs/hardware.md#安装与关节编号) 完成机械组装及电气连接。完整图文装配教程待补充。
+
+组装后须核对各关节安装方向及通信状态，并按照 [零位参考图](docs/images/UniRex_board_zero.png) 和 [部署手册](unirex_deploy/README.md) 进行零位及方向标定。每台机器人应独立采集零位，模型 q=0 参考姿态与 HOME 站立姿态不同。
+
+板端标定工具需要在第 3 步完成软件环境配置后运行。首次上电及标定期间应可靠支撑机身，避免意外运动。
+
+### 3. 项目获取、系统烧录与实机部署
+
+UniRex 使用 Radxa ZERO 3W 作为主控。完成主控系统烧录及基础环境配置后，在板端获取项目代码：
 
 ```bash
-cd unirex_rl
+git clone https://github.com/Qiaozhi012/UniRex.git ~/Unirex
+cd ~/Unirex/unirex_deploy
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+执行策略包离线检查：
+
+```bash
+.venv/bin/python scripts/deploy_unirex_s288_real.py --bundle scripts/models/velstand --check
+```
+
+随后完成硬件通信检查、本机关节标定、手柄配对及遥控服务配置。板端无需安装 PyTorch 或 CUDA。
+
+详细步骤见 [软件环境配置](docs/install.md#radxa-部署) 和 [实机部署手册](unirex_deploy/README.md)。完整系统镜像烧录教程待补充。
+
+### 4. 实机遥控
+
+UniRex 支持蓝牙游戏手柄控制。完成部署及配对后，按下表操作。
+
+| 按键 | 功能 |
+| --- | --- |
+| LB + RB | 进入或退出 VelStand 运动控制模式 |
+| 左摇杆上下 | 前进与后退 |
+| 左摇杆左右 | 左右转向 |
+| 右摇杆上下 | 头部俯仰 |
+| 右摇杆左右 | 头部偏航 |
+| LB + A | 站稳后切换坐下与起立 |
+| LB + B | 站稳后执行弯腰动作 |
+| RT | 控制嘴部张开程度 |
+
+进入 VelStand：先松开 LB 和 RB 至少 0.25 秒，再同时按住两键约 0.15 秒。退出时先松开两键，再同时按住约 1 秒。手柄断连也会触发退出流程。
+
+首次运行前确认舵机编号、关节方向、零位、IMU 安装方向及通信状态正确，并在可靠支撑及安全环境下测试。
+
+手柄配对、服务安装及完整按键说明见 [实机部署手册](unirex_deploy/README.md)。
+
+### 5. 自主训练（可选）
+
+UniRex 提供基于 MuJoCo 的强化学习训练环境，支持行走、起身、融合运动策略等任务，以及仿真回放和 ONNX 导出。
+
+在 Linux 训练工作站上配置环境：
+
+```bash
+git clone https://github.com/Qiaozhi012/UniRex.git
+cd UniRex/unirex_rl
 uv sync --locked --python 3.12
+```
+
+使用随附的 VelStand 策略进行仿真回放：
+
+```bash
 uv run --locked unirex play velstand --viewer viser
 ```
+
+以行走策略为例，启动自主训练：
+
+```bash
+uv run unirex train velocity
+```
+
+完整任务配置、训练参数、预训练权重及策略导出流程见 [强化学习训练手册](unirex_rl/README.md)。
