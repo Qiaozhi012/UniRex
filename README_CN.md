@@ -21,8 +21,7 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 | --- | --- |
 | [机械结构](docs/hardware.md) | 物料清单（BOM）、制造文件及舵机编号 |
 | [安装教程](docs/assembly.md) | 机器人机械组装与硬件安装（待补充） |
-| [机器人模型](microrex-5deg-2/microrex-5deg-2) | URDF 模型及连杆网格 |
-| [强化学习训练](unirex_rl/README.md) | 训练任务、预训练权重、仿真回放及 ONNX 导出 |
+| [强化学习训练](unirex_rl/README.md) | 机器人模型（URDF）、训练任务、预训练权重、仿真回放及 ONNX 导出 |
 | [实机部署](unirex_deploy/README.md) | 关节标定、策略部署及手柄操作 |
 
 ## 快速开始
