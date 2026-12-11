@@ -1,25 +1,36 @@
-# UniRex
+<h1 align="center">UniRex</h1>
 
-UniRex 是面向双足运动控制研究的小型恐龙形态机器人。双腿各有 5 个主动关节，头颈和尾部共有 4 个策略控制关节，嘴部由独立通道控制。训练端使用 MuJoCo 与 mjlab，在工作站上完成策略训练、回放和 ONNX 导出；部署端使用 Radxa、板载姿态估计和 S288 执行器完成闭环控制。
+<p align="center"><strong>A Bipedal Dinosaur Robot</strong><br>
+Powered by 15 Unitree S288 servos</p>
 
-## 项目内容
+<p align="center"><a href="README_CN.md">简体中文</a></p>
 
-| 模块 | 内容 |
-|---|---|
-| [硬件与物料](docs/hardware.md) | 主要物料、关节编号、板卡安装参考 |
-| [安装教程](docs/install.md) | 工作站环境、Radxa 软件安装与首次上电检查 |
-| [强化学习](unirex_rl/README.md) | 772 g 动力学模型、训练任务、基准权重、仿真回放和策略导出 |
-| [实机部署](unirex_deploy/README.md) | ONNX 策略包、编码器标定、手柄控制和动作切换 |
-| [机器人描述](microrex-5deg-2/microrex-5deg-2) | URDF、连杆网格与可视化配置 |
+<!-- Main visual: insert an approved photograph of the complete robot here. -->
 
-## 运动能力
+## Overview
 
-VelStand 在同一策略中实现速度跟踪与跌倒恢复。手柄模式支持坐下、起立、弯腰、转头和嘴部开合。基准策略接收 63 维观测，以 50 Hz 输出 14 维关节动作。训练端另提供输出端编码器观测的行走任务和踢球仿真任务。
+UniRex is a compact dinosaur-shaped robot for experimenting with reinforcement learning and bipedal locomotion. Each leg has five driven joints. The policy also controls four joints across the head, neck and tail, while a separate servo opens and closes the mouth.
 
-**仿真演示**　[行走](UniRex_policy_videos/01_velocity.mp4) · [起身](UniRex_policy_videos/02_standup.mp4) · [行走中恢复](UniRex_policy_videos/03_velstand.mp4) · [坐站](UniRex_policy_videos/04_sitstand.mp4) · [弯腰](UniRex_policy_videos/05_ground_pick.mp4)
+The repository includes robot models, mjlab training tasks, baseline checkpoints and ONNX policies for Radxa. VelStand combines velocity tracking and fall recovery in one policy. Manufacturing CAD and a part-level bill of materials are pending.
 
-## 相关项目
+## Documentation
 
-[MicroDuck S288](https://github.com/Qiaozhi012/microduck-s288) · [Unitree Qmini](https://github.com/unitreerobotics/Qmini) · [Unitree UniArmL1](https://github.com/unitreerobotics/UniArmL1)
+| Module | Start here |
+| --- | --- |
+| [Overview](#overview) | Project scope and the control workflow. |
+| [Mechanical Design](docs/hardware.md) | Component list, servo IDs and mounting references. |
+| [Assembly and Setup](docs/install.md) | Workstation and Radxa setup, calibration and initial checks. |
+| [Robot Description](microrex-5deg-2/microrex-5deg-2) | ROS URDF, link meshes and visualization configuration. |
+| [RL Training](unirex_rl/README.md) | Training tasks, checkpoints, replay and ONNX export. |
+| [Deployment](unirex_deploy/README.md) | Policy bundles, offline checks and gamepad controls. |
+| [Developer Guide](unirex_rl/src/unirex_rl/tasks) | Task configurations and reward implementations. |
 
-训练与部署软件的许可条款分别见 [训练模块许可证](unirex_rl/LICENSE) 和 [部署模块许可证](unirex_deploy/LICENSE)。
+## Quick start
+
+From the repository root on a Linux workstation, follow the [installation guide](docs/install.md#训练工作站) to prepare the environment, then replay the included VelStand policy in MuJoCo.
+
+```bash
+cd unirex_rl
+uv sync --locked --python 3.12
+uv run --locked unirex play velstand --viewer viser
+```
