@@ -24,8 +24,6 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 | [机器人模型](microrex-5deg-2/microrex-5deg-2) | URDF 模型及连杆网格 |
 | [强化学习训练](unirex_rl/README.md) | 训练任务、预训练权重、仿真回放及 ONNX 导出 |
 | [实机部署](unirex_deploy/README.md) | 关节标定、策略部署及手柄操作 |
-| [软件环境配置](docs/install.md) | 训练工作站及 Radxa 板端环境 |
-| [开发者参考](unirex_rl/src/unirex_rl/tasks) | 任务配置及奖励函数实现 |
 
 ## 快速开始
 
