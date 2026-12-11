@@ -9,9 +9,11 @@ Powered by 15 Unitree S288 servos</p>
 
 ## Overview
 
-UniRex is a compact dinosaur-shaped robot for experimenting with reinforcement learning and bipedal locomotion. Each leg has five driven joints. The policy also controls four joints across the head, neck and tail, while a separate servo opens and closes the mouth.
+UniRex is an open-source bipedal dinosaur robot built around 15 Unitree S288 servos. It combines bio-inspired mechanical design with reinforcement learning for motion control to explore what small legged robots can do and how they can be developed further.
 
-The repository includes robot models, mjlab training tasks, baseline checkpoints and ONNX policies for Radxa. VelStand combines velocity tracking and fall recovery in one policy. Manufacturing CAD and a part-level bill of materials are pending.
+Designed to be easy to reproduce, adapt and share, UniRex provides a complete workflow from mechanical design, hardware assembly and robot modeling to training in simulation and deployment on the physical robot. Developers can use the open-source resources to build their own robot and deploy pretrained motion policies. They can also modify the mechanical design, research new motion control algorithms and develop their own robotic applications.
+
+By sharing the complete hardware and software designs and development toolchain, UniRex aims to make legged robotics easier to get started with. It gives hobbyists, researchers, students and developers a platform to experiment with, extend and enjoy.
 
 ## Documentation
 
