@@ -114,9 +114,9 @@ UniRex 支持蓝牙游戏手柄控制。完成部署及配对后，按下表操�
 
 ### 5. 自主训练（可选）
 
-UniRex 提供基于 MuJoCo 的强化学习训练环境，支持行走、起身、融合运动策略等任务，以及仿真回放和 ONNX 导出。
+#### 5.1 安装配置
 
-在 Linux 训练工作站上配置环境：
+在配备 NVIDIA GPU 的 Linux 工作站上安装 Git 和 uv，并执行以下命令：
 
 ```bash
 git clone https://github.com/Qiaozhi012/UniRex.git
@@ -124,16 +124,26 @@ cd UniRex/unirex_rl
 uv sync --locked --python 3.12
 ```
 
-使用随附的 VelStand 策略进行仿真回放：
+详细环境配置见 [安装指南](docs/install.md)。
+
+#### 5.2 速度跟踪训练
+
+运行以下命令进行速度跟踪训练：
 
 ```bash
-uv run --locked unirex play velstand --viewer viser
+uv run unirex train velocity --num-envs 2048 --iterations 5000
 ```
 
-以行走策略为例，启动自主训练：
+其中，`--num-envs` 为并行环境数量，`--iterations` 为训练迭代次数。训练结果保存在 `runs/` 目录下。
+
+#### 5.3 仿真验证
+
+在 MuJoCo 中加载训练好的速度跟踪策略：
 
 ```bash
-uv run unirex train velocity
+uv run unirex play velocity --checkpoint /path/to/model_4999.pt --viewer viser
 ```
 
-完整任务配置、训练参数、预训练权重及策略导出流程见 [强化学习训练手册](unirex_rl/README.md)。
+将检查点路径替换为实际训练生成的模型文件路径。
+
+更多训练任务及配置说明见 [强化学习训练手册](unirex_rl/README.md)。
