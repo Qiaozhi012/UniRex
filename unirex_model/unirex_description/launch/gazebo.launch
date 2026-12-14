@@ -10,7 +10,7 @@
     name="spawn_model"
     pkg="gazebo_ros"
     type="spawn_model"
-    args="-file $(find microrex-5deg-2)/urdf/microrex-5deg-2.urdf -urdf -model microrex-5deg-2"
+    args="-file $(find unirex_description)/urdf/unirex.urdf -urdf -model unirex"
     output="screen" />
   <node
     name="fake_joint_calibration"

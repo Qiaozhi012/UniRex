@@ -1,7 +1,7 @@
 <launch>
   <param
     name="robot_description"
-    textfile="$(find microrex-5deg-2)/urdf/microrex-5deg-2.urdf" />
+    textfile="$(find unirex_description)/urdf/unirex.urdf" />
   <node
     name="joint_state_publisher_gui"
     pkg="joint_state_publisher_gui"

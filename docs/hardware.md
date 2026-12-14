@@ -4,8 +4,8 @@
 
 | 文件 | 链接 |
 | --- | --- |
-| 整机装配 STEP | 待补充 |
-| 整机打印零件 STL 包 | 待补充 |
+| 整机装配 STEP | [STEP](../unirex_model/step) |
+| 整机打印零件 STL 包 | [STL](../unirex_model/stl) |
 
 ## 物料清单（BOM）
 
