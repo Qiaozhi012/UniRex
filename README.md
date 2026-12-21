@@ -1,54 +1,53 @@
 <h1 align="center">UniRex</h1>
 
-<p align="center"><strong>Bipedal Dinosaur Robot</strong></p>
-<p align="center"><a href="README_CN.md">简体中文</a> · <a href="docs/hardware.md">Hardware</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot setup</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
-## Introduction
+<p align="center"><strong>双足恐龙机器人</strong></p>
+<p align="center"><a href="README_EN.md">English</a> · <a href="docs/hardware.md">硬件与模型</a> · <a href="docs/radxa-bringup.zh-CN.md">安装与调试</a> · <a href="unirex_rl/README.md">仿真与训练</a></p>
 
-UniRex is an open-source bipedal dinosaur robot built with Unitree S288 servos. It uses 15 S288 servos as joint actuators, combining bio-inspired mechanical design with reinforcement learning-based motion control to explore the locomotion capabilities and development potential of small legged robots.
+## 项目简介
 
-Designed for easy replication, flexible development, and open collaboration, UniRex provides a complete development workflow covering mechanical design, hardware assembly, robot modeling, simulation training, and real-world deployment. Developers can build their own robots using the open-source resources, deploy pretrained motion policies, or explore mechanical improvements, motion control algorithms, and robotic applications.
+UniRex 是一款基于Unitree S288 舵机开发的开源双足恐龙机器人。整机采用 15 个 S288 舵机作为关节驱动单元，将仿生机械结构与强化学习运动控制相结合，探索小型足式机器人的运动能力与开发潜力。
 
-By providing open hardware and software designs alongside a complete development toolchain, UniRex aims to lower the barrier to developing legged robots and offer robotics enthusiasts, researchers, students, and developers an engaging, experimental, and extensible robotics platform.
+UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从机械结构、硬件组装、机器人模型、仿真训练到实机部署的完整开发流程。开发者可以通过开源资料自主搭建机器人，直接部署预训练运动策略，也可以根据自身需求开展机械结构改进、运动控制算法研究及机器人应用开发。
 
-## Quick start
+通过开放完整的软硬件设计与开发工具链，UniRex 旨在降低足式机器人的研发与实践门槛，为机器人爱好者、科研人员、学生及开发者提供一个具有趣味性、实验性和可扩展性的机器人开发平台。
 
-| Goal | Start here | Outcome |
+## 快速开始
+
+| 开发目标 | 起点 | 完成后 |
 |---|---|---|
-| Prepare the hardware | [Parts list and model files](docs/hardware.md) | Identify the components, servo IDs, and wiring |
-| Set up an assembled robot | [Radxa setup guide](docs/radxa-bringup.zh-CN.md) | Calibrate the joints, verify the standing pose, and test the controller |
-| Run a simulation | [Workstation setup](docs/install.md#workstation) | Replay the pretrained walking and recovery policy |
+| 准备硬件 | [物料清单与模型文件](docs/hardware.md) | 核对部件规格、舵机编号和接线 |
+| 调试已组装的机器人 | [Radxa 安装与调试指南](docs/radxa-bringup.zh-CN.md) | 完成关节标定、站姿验证和手柄试走 |
+| 在计算机上运行仿真 | [工作站环境配置](docs/install.md#workstation) | 使用随附权重回放行走与跌倒恢复 |
 
-The detailed guides are in Simplified Chinese.
+## 硬件与模型
 
-## Hardware and models
+双腿各有 5 个主动关节，头颈有 3 个，尾部和嘴部各有 1 个。组装前，使用[宇树舵机调试助手](https://support.unitree.com/home/zh/J288-S288%20Servo/Quick_Start) 按[舵机编号表](docs/hardware.md#servo-ids)设置 ID。
 
-Each leg has five actuated joints. Three servos drive the head and neck, one drives the tail, and one drives the jaw. Before assembly, use the [Unitree servo setup tool](https://support.unitree.com/home/zh/J288-S288%20Servo/Quick_Start) to assign the [servo IDs](docs/hardware.md#servo-ids).
-
-| Resource | Use |
+| 资源 | 用途 |
 |---|---|
-| [URDF and meshes](unirex_model/unirex_description/) | Inspect links, joints, and assembly geometry |
-| [MuJoCo model](unirex_rl/src/unirex_rl/robot/unirex/) | Review the dynamics and simulated poses |
-| [STEP and STL availability](docs/hardware.md#models) | Check which assembly and printing files are available |
+| [URDF 与网格](unirex_model/unirex_description/) | 查看连杆、关节和装配关系 |
+| [MuJoCo 模型](unirex_rl/src/unirex_rl/robot/unirex/) | 检查动力学参数和仿真姿态 |
+| [STEP 与 STL 发布状态](docs/hardware.md#models) | 核对装配模型和打印文件是否可用 |
 
-Separate guides for mechanical assembly and wiring are planned.
+结构安装与线路连接教程将分别发布。
 
-## Robot setup
+## 实机调试
 
-The onboard computer runs the exported ONNX policy without a training environment.
+首次安装按以下顺序进行。主控板直接运行 ONNX 策略，无需安装训练环境。
 
-1. [Flash the OS](docs/radxa-bringup.zh-CN.md#os), connect the USB interface and IMU, and install the deployment software.
-2. [Check communication](docs/radxa-bringup.zh-CN.md#comm) with the IMU and all 15 servos.
-3. [Calibrate each joint group](docs/radxa-bringup.zh-CN.md#zero), check the direction of each joint, and verify the HOME pose.
-4. [Pair the controller](docs/radxa-bringup.zh-CN.md#gamepad) and test its inputs before walking with fall protection.
+1. [烧录系统](docs/radxa-bringup.zh-CN.md#os)，连接通信模块与 IMU，安装部署软件。
+2. [检查通信](docs/radxa-bringup.zh-CN.md#comm)，确认 15 个舵机和 IMU 均有反馈。
+3. [分组标定](docs/radxa-bringup.zh-CN.md#zero)，逐轴核对方向，再验证 HOME 站姿。
+4. [配对手柄](docs/radxa-bringup.zh-CN.md#gamepad)，完成只读输入测试后，在防跌保护下试走。
 
 > [!WARNING]
-> Calibrate each robot individually. Support the chassis, allow clearance for joint movement, and keep the servo power cutoff within reach.
+> 每台机器人都需要独立采集零点。首次驱动关节前应固定机身，确认运动空间充足，并确保能够立即切断舵机电源。
 
-The [deployment reference](unirex_deploy/README.md) covers keyboard controls, controller shortcuts, sitting, bending down, and service management.
+[实机控制手册](unirex_deploy/README.md)说明了键盘控制、手柄组合键、坐站、弯腰和服务管理。
 
-## Simulation and training
+## 仿真与训练
 
-On a Linux workstation with Git, uv, and an NVIDIA driver installed, run the following commands to replay VelStand. No robot connection is required.
+在已安装 Git、uv 和 NVIDIA 驱动的 Linux 工作站上执行以下命令，使用随附的 VelStand 权重回放。仿真无需连接机器人。
 
 ```bash
 git clone https://github.com/Qiaozhi012/UniRex.git
@@ -57,8 +56,8 @@ uv sync --locked --python 3.12
 uv run unirex play velstand --viewer viser
 ```
 
-Open the URL printed in the terminal. See the [training guide](unirex_rl/README.md) for velocity tracking, stand-up recovery, policy distillation, and ONNX export.
+在浏览器中打开终端显示的地址。有关速度跟踪、跌倒起身、策略蒸馏和 ONNX 导出，参见[仿真与训练手册](unirex_rl/README.md)。
 
-## Licenses
+## 许可
 
-[Training module](unirex_rl/LICENSE) · [Deployment module](unirex_deploy/LICENSE)
+[训练模块许可证](unirex_rl/LICENSE) · [部署模块许可证](unirex_deploy/LICENSE)
