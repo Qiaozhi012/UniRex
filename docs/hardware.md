@@ -1,11 +1,18 @@
-# UniRex 机械结构
+# UniRex 硬件与模型
 
+组装前请核对物料规格和舵机编号。组装完成后，按[安装与调试指南](radxa-bringup.zh-CN.md)连接主控板、舵机总线和 IMU。
+
+<a id="models"></a>
 ## 模型文件
 
-| 文件 | 链接 |
-| --- | --- |
-| 整机装配 STEP | [STEP](../unirex_model/step) |
-| 整机打印零件 STL 包 | [STL](../unirex_model/stl) |
+| 文件 | 用途 | 发布状态 |
+|---|---|---|
+| [URDF](../unirex_model/unirex_description/urdf/unirex.urdf) | 查看连杆和关节定义 | 已提供 |
+| [MuJoCo MJCF](../unirex_rl/src/unirex_rl/robot/unirex/robot_unirex_s288_full.xml) | 仿真与策略训练 | 已提供 |
+| [STEP](../unirex_model/step) | 整机装配 | 尚未提供 |
+| [STL](../unirex_model/stl) | 零件打印 | 尚未提供 |
+
+仿真网格用于可视化和碰撞计算，未经打印验证。
 
 ## 物料清单（BOM）
 
@@ -32,4 +39,33 @@
 | 装配 | 热熔螺母 | M2 × 2 × 3 mm | 1 批（若干） | 10 | 10 |
 | **合计** | | | | | **3,250** |
 
-**整机参考物料成本：约 3,250 元。**
+以上价格仅供预算参考。
+
+<a id="servo-ids"></a>
+## 舵机编号
+
+使用[宇树舵机调试助手](https://support.unitree.com/home/zh/J288-S288%20Servo/Quick_Start)逐个设置舵机 ID。同一总线上的 ID 必须唯一。左右方向以机器人自身为准。嘴部独立控制，策略控制其余 14 个关节。
+
+| ID | 关节标识 | 中文名称 |
+| ---: | --- | --- |
+| 0 | — | 嘴部 |
+| 1 | `head_yaw` | 头部偏航 |
+| 2 | `head_pitch` | 头部俯仰 |
+| 3 | `neck_pitch` | 颈部俯仰 |
+| 4 | `tail_yaw` | 尾部偏航 |
+| 5 | `left_hip_yaw` | 左髋偏航 |
+| 6 | `left_hip_roll` | 左髋侧摆 |
+| 7 | `left_hip_pitch` | 左髋俯仰 |
+| 8 | `left_knee` | 左膝关节 |
+| 9 | `left_ankle` | 左踝关节 |
+| 10 | `right_hip_yaw` | 右髋偏航 |
+| 11 | `right_hip_roll` | 右髋侧摆 |
+| 12 | `right_hip_pitch` | 右髋俯仰 |
+| 13 | `right_knee` | 右膝关节 |
+| 14 | `right_ankle` | 右踝关节 |
+
+### 零位参考
+
+![UniRex 关节零位示意图](images/UniRex_board_zero.png)
+
+按[分组标定步骤](radxa-bringup.zh-CN.md#zero)采集各关节的机械零位。标定完成并核对关节方向后，再切换到 [HOME 站姿](radxa-bringup.zh-CN.md#home)。

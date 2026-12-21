@@ -1,6 +1,16 @@
-# UniRex RL
+# UniRex 仿真与训练
 
-新训练默认使用 2026-12-04 真机 Walking 验证的 772 g MJCF 和 S288 U1 + M6 执行器参数。Walking、StandUp 和 GroundPick 共用转子侧反馈。12 个被动铰链的 Backlash 区间按关节方向平移 2°，各区间仍有 4° 总行程，头部左右转和尾部舵机保持原区间。62.8 g 的头部板卡沿前后方向随机移动，范围向后 1 cm 至向前 2 cm。各任务保留自己的接触配置。观测为 63D，动作 14D，策略以 50 Hz 运行。
+按[工作站安装步骤](../docs/install.md#workstation)配置环境。以下命令均在 `unirex_rl/` 目录执行。使用随附权重回放时无需重新训练。
+
+## 回放预训练策略
+
+```bash
+uv run unirex play velstand --viewer viser
+```
+
+在浏览器中打开终端显示的地址。将 `velstand` 替换为 `velocity` 或 `standup` 可分别测试行走和起身。使用本地图形窗口时指定 `--viewer native`。
+
+## 任务与检查点
 
 | 任务 | 并行环境 | 轮数 | 随附检查点 |
 |---|---:|---:|---|
@@ -8,35 +18,51 @@
 | standup | 2048 | 5000 | model_4999.pt |
 | velstand | 2048 | 4000 | model_3999.pt |
 
-[baseline.json](baseline.json) 保存随附历史检查点的哈希。VelStand 默认使用随附的行走、起身教师，并以行走教师的 actor、critic、归一化器和 PPO 优化器作为初始状态。可用 `--velocity-teacher` 和 `--standup-teacher` 显式选择新训练好的教师。
+[baseline.json](baseline.json) 记录随附检查点的哈希值。VelStand 使用 63 维观测，以 50 Hz 输出 14 个关节目标。默认速度跟踪任务采用转子侧反馈，背隙总行程为 4°。各任务配置见 [tasks](src/unirex_rl/tasks/)。
+
+## 训练
+
+首次运行可先验证环境。
 
 ```bash
-uv sync --locked
 uv run unirex train velocity --num-envs 64 --iterations 5
-uv run unirex train standup --num-envs 64 --iterations 5
-uv run unirex train ground_pick --num-envs 64 --iterations 5
-uv run unirex train velstand --num-envs 64 --iterations 5
-
-uv run unirex train velocity
-uv run unirex train standup
-uv run unirex train ground_pick
-uv run unirex train velstand
-
-uv run unirex play velstand
-uv run unirex play velocity --checkpoint /path/to/model_4999.pt --viewer viser
-uv run unirex export velstand --output ./exported_velstand \
-  --calibration ../unirex_deploy/scripts/models/velstand/calibration.json
 ```
 
-训练在 `runs/` 下保存每次运行的环境配置、PPO 参数、冻结模型和教师。ONNX 使用 mjlab 的标准导出接口内置观测归一化，并在导出时对照 PyTorch 推理。代码是从已验证任务的完整配置和执行路径提取的，训练与推理参数可在 `src/unirex_rl/tasks/` 中查阅。
+根据目标选择训练命令。各次运行的配置、模型和检查点保存在 `runs/` 下。
 
-### Microduck 情绪动作
+```bash
+uv run unirex train velocity
+uv run unirex train standup
+uv run unirex train velstand
+```
 
-使用随附 VelStand 权重在 MuJoCo 连续回放官方关键帧，并输出带原声视频、关节状态和安全统计。运行命令、坐标换算和特殊动作支持范围见 [Microduck 情绪动作回放](MICRODUCK_EMOTIONS.md)。
+VelStand 默认使用随附的速度跟踪和起身教师。若要蒸馏新训练的策略，请将以下两个路径替换为实际检查点。蒸馏从速度跟踪教师的 actor、critic、归一化器和 PPO 优化器状态开始。
 
-### Walking v2（OutPos）
+```bash
+uv run unirex train velstand --velocity-teacher runs/velocity_example/model_4999.pt --standup-teacher runs/standup_example/model_4999.pt
+```
 
-`velocity_outpos` 使用 50 Hz 输出端位置和差分速度。Actor 延用 Walking 一拍速度延迟，Critic 使用当前采样。复位时清零该环境的速度历史。姿态与限位奖励评价输出端，动作和电机超速仍使用 Rotor 坐标。两个 Walking 任务可分别训练、回放、导出。
+## 回放与导出自定义策略
+
+将 `checkpoint` 替换为实际文件路径，选择尚未创建的导出目录。命令中的任务名须与检查点一致。
+
+```bash
+checkpoint=runs/velstand_example/model_3999.pt
+uv run unirex play velstand --checkpoint "$checkpoint" --viewer viser
+uv run unirex export velstand --checkpoint "$checkpoint" --output ./exported_velstand
+```
+
+导出随附的 VelStand 时可省略 `--checkpoint`。导出器将观测归一化写入 ONNX，并比对 ONNX 与 PyTorch 的推理结果。导出目录包含 `policy.onnx`、`manifest.json` 和 `robot_config.json`。可用 `--calibration` 附加目标设备的标定文件。部署前请按[实机指南](../docs/radxa-bringup.zh-CN.md)核对关节零位和方向。
+
+## 扩展任务
+
+`ground_pick`、`sitstand` 和 `ball_kick` 分别用于弯腰拾取、坐站和踢球。回放或导出这些任务时需通过 `--checkpoint` 指定对应权重。
+
+[Microduck 情绪动作回放](MICRODUCK_EMOTIONS.md)介绍了如何在 MuJoCo 中回放关键帧并输出带音频的视频及关节数据。
+
+### 输出端位置反馈（OutPos）
+
+`velocity_outpos` 使用 50 Hz 输出端位置和差分速度。Actor 的速度观测延迟一个控制周期，Critic 使用当前采样。复位时清零该环境的速度历史。姿态与限位奖励评价输出端，动作和电机超速仍使用 Rotor 坐标。
 
 ```bash
 uv run --locked unirex train velocity_outpos --num-envs 2048 --iterations 5000

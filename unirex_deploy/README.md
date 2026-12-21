@@ -1,80 +1,114 @@
-# UniRex Deploy
+# UniRex 实机控制手册
 
-将本目录复制到 Radxa。Python 依赖单独安装，板端无需训练项目、PyTorch 或 CUDA。
+首次使用请先完成 [Radxa 安装与调试](../docs/radxa-bringup.zh-CN.md)。以下命令使用本机已标定的 VelStand 策略包。更换机器人后须重新采集零位并验证方向。
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/run_unirex_radxa.py
-```
+## 准备控制环境
 
-默认包为蒸馏的 VelStand 3999。`models/walk` 包含行走 4999，`models/standup` 包含单项起身 4999。当前机器的转子 q=0 标定随包提供，换机器人时按实际机械参考位置重新采集。内置 IMU 安装配置为 yaw +90°。
+每次登录 Radxa 后执行以下命令。
 
 ```bash
-# 固定 HOME
-.venv/bin/python scripts/run_unirex_radxa.py --home
-
-# 行走
-.venv/bin/python scripts/run_unirex_radxa.py --bundle scripts/models/walk --run
-
-# VelStand 跌倒恢复
-.venv/bin/python scripts/run_unirex_radxa.py --run --recovery-test
-
-# 只验证 ONNX、动作顺序和配置
-.venv/bin/python scripts/deploy_unirex_s288_real.py --bundle scripts/models/velstand --check
-
-# ID 9 单电机标零示例
-BUNDLE=scripts/models/velstand
-.venv/bin/python scripts/calibrate_unirex_s288.py \
-  --config "$BUNDLE/robot_config.json" --output "$BUNDLE/calibration.json" \
-  --port /dev/ttyACM0 --motor-id 9 --position-source rotor --capture-seconds 2
+cd ~/Unirex/unirex_deploy
+source .venv/bin/activate
+export BUNDLE="$PWD/scripts/models/velstand"
 ```
 
-在 Radxa 安装 `systemd/unirex-gamepad.service` 后，开机进入空闲。连接后先松开 LB 和 RB 至少 0.25 秒，再按住两键约 0.15 秒进入 VelStand。退出时先松开两键，再按住两键 1 秒。断连也会触发退出，运行器在收尾时尝试发送零力矩和零增益。遥控服务使用常规 VelStand 运行检查。
+> [!WARNING]
+> 只允许运行一个控制程序。使用前台命令或重新标定前，先支撑机身，退出运动控制。若已安装手柄服务，执行 `sudo systemctl stop unirex-gamepad.service`。测试期间保持防跌保护，确保能立即切断舵机电源。
 
-左摇杆纵向控制前后速度（前进最高 0.21 m/s，后退最高 0.28 m/s），横向控制转向（±0.70 rad/s）。右摇杆纵向控制头部俯仰（±0.50 rad），横向控制头部偏航（±0.70 rad）。摇杆死区为 8%，回中后命令归零。
+## 验证配置与站姿
 
-可在 Radxa 上读取摇杆和扳机输入，并模拟切换状态。
+先检查策略、关节顺序和标定文件。
 
 ```bash
-python3 scripts/diagnose_unirex_gamepad.py
+python scripts/deploy_unirex_s288_real.py --bundle "$BUNDLE" --check
+python scripts/stand_unirex_s288.py --config "$BUNDLE/robot_config.json" --calibration "$BUNDLE/calibration.json" --check
 ```
 
-安装并启用服务的命令如下。
+检查通过后，执行以下命令驱动关节进入 HOME。确认姿态与[站姿验证步骤](../docs/radxa-bringup.zh-CN.md#home)一致。支撑机身，按 Ctrl+C 退出后再选择控制方式。
+
+```bash
+python scripts/run_unirex_radxa.py --bundle "$BUNDLE" --home
+```
+
+## 键盘控制
+
+```bash
+python scripts/run_unirex_radxa.py --bundle "$BUNDLE" --run
+```
+
+| 按键 | 功能 |
+|---|---|
+| W / S | 增大或减小前向速度，每次 0.1 m/s，范围 ±0.4 m/s |
+| A / D | 向左或向右调整转向角速度，每次 0.1 rad/s，范围 ±1 rad/s |
+| X 或空格 | 将速度指令归零，保持策略运行 |
+| Ctrl+C | 退出控制程序 |
+
+## 手柄控制
+
+按[手柄配对与测试步骤](../docs/radxa-bringup.zh-CN.md#gamepad)连接设备。先运行输入诊断，确认按键和摇杆映射正确，按 Ctrl+C 退出。
+
+```bash
+python scripts/diagnose_unirex_gamepad.py
+```
+
+启动前台控制程序，等待手柄指令。
+
+```bash
+python scripts/unirex_gamepad_supervisor.py
+```
+
+| 操作 | 功能 |
+|---|---|
+| 待机时松开 LB 和 RB 至少 0.25 秒，再同时按住约 0.15 秒 | 进入 VelStand |
+| 运行时松开 LB 和 RB，再同时按住 1 秒 | 退出运动控制，返回待机 |
+| 左摇杆纵向 | 前进最高 0.21 m/s，后退最高 0.28 m/s |
+| 左摇杆横向 | 转向，范围 ±0.70 rad/s |
+| 右摇杆纵向 / 横向 | 头部俯仰 ±0.50 rad / 偏航 ±0.70 rad |
+| 站稳后按 LB+A | 坐下，松开后再次按下起立 |
+| 站稳后按 LB+B | 执行一次约 4 秒的弯腰动作，随后返回 VelStand |
+| RT | 在嘴部两端点均已标定时，按压深度控制开度 |
+
+摇杆死区为 8%，回中后指令归零。手柄断连会触发退出，程序尝试将力矩和增益归零。退出前请支撑机身。
+
+### 开机启动
+
+退出前台程序后，可安装手柄服务。服务启动后进入待机状态。
 
 ```bash
 sudo bash scripts/install_unirex_gamepad_service.sh
+systemctl status unirex-gamepad.service --no-pager
+journalctl -fu unirex-gamepad.service
 ```
 
-使用 bluetoothctl 配对、信任并连接手柄。默认按 Xbox Wireless Controller 名称识别。需要指定设备并自动重连时，在服务的 [Service] 配置中设置 Environment=UNIREX_GAMEPAD_ADDRESS=手柄蓝牙地址，然后重新加载并重启服务。
+## 维护与标定
 
-VelStand 中站稳后按 LB+A 坐下，松开后再按一次 LB+A 起立。坐站期间右摇杆控制头部俯仰和左右转动，站稳后自动回到 VelStand。起立 4 秒超时会直接交给 VelStand 恢复。
+### 单关节重新标定
 
-VelStand 中站稳后按 LB+B，执行一次约 4 秒的弯腰并自动回到 VelStand。VelStand 和弯腰过程中，RT 按下多少，嘴巴就开到标定行程的对应比例。松开 RT 对应闭嘴，按到底对应标定的张嘴位置。ID 0 的端点保存在 `~/.config/unirex/mouth_zero.json`。重新采集零位后需要重新标定张嘴端点。
+以左踝 ID 9 为例。停止控制程序并备份标定文件，将关节置于[机械零位](../docs/hardware.md#servo-ids)，采集期间保持静止。
 
 ```bash
-# 使用前先退出 VelStand 并停止遥控服务
-sudo systemctl stop unirex-gamepad.service
-
-# 查看 ID 0 当前反馈并采集当前位置为 0°
-.venv/bin/python scripts/control_unirex_mouth.py --capture-zero
-
-# 移动嘴部舵机到相对零位的角度，范围限制在 ±5°，动作结束后卸力
-.venv/bin/python scripts/control_unirex_mouth.py --angle-deg 2
-
-# 再次查看 ID 0 位置和相对零位角度
-.venv/bin/python scripts/control_unirex_mouth.py
-
-# 恢复手柄服务
-sudo systemctl start unirex-gamepad.service
+python scripts/calibrate_unirex_s288.py --config "$BUNDLE/robot_config.json" --output "$BUNDLE/calibration.json" --port /dev/ttyACM0 --motor-id 9 --position-source rotor --capture-seconds 2
 ```
 
-### Walking v2 的 OutPos 观测标定
+重新检查关节方向及 HOME 站姿。
 
-在同一台已完成 Rotor 标定的 UniRex 上，将待采集关节置于**板端模型坐标的 q=0 参考姿态**。这个零位与站立 HOME 有区别。OutPos 与 Rotor 按同一关节正方向换算，可逐轴用已知方向的小幅手动运动核对。以下命令使用零增益读取 OutPos，将 14 个输出零点加入现有 Rotor 标定的独立副本。可用 `--motor-id` 或 `--group` 分次完成。
+### 嘴部零位
+
+停止控制程序，将嘴部置于闭合参考位置。先读取 ID 0 的反馈，确认位置后再采集零位。
 
 ```bash
-python scripts/calibrate_unirex_s288.py --outpos-from-rotor scripts/models/walk/calibration.json --output unirex_outpos_calibration.json
+python scripts/control_unirex_mouth.py
+python scripts/control_unirex_mouth.py --capture-zero
+```
+
+端点文件位于 `~/.config/unirex/mouth_zero.json`。重新采集零位后需重新标定张嘴端点。仅采集闭合位置无法确定 RT 的完整行程。
+
+### 输出端位置标定（OutPos）
+
+在同一台已完成 Rotor 标定的 UniRex 上，将待采集关节置于**板端模型坐标的 q=0 参考姿态**。请勿在 HOME 站姿下采集零位。OutPos 与 Rotor 按同一关节正方向换算，可逐轴用已知方向的小幅手动运动核对。以下命令使用零增益读取 OutPos，将 14 个输出零点加入现有 Rotor 标定的独立副本。可用 `--motor-id` 或 `--group` 分次完成。
+
+```bash
+python scripts/calibrate_unirex_s288.py --outpos-from-rotor "$BUNDLE/calibration.json" --output unirex_outpos_calibration.json
 ```
 
 训练目录导出的 `velocity_outpos_bundle` 可通过 `scripts/deploy_unirex_s288_real.py --bundle <目录> --check` 离线校验。实机运行时用 `--calibration unirex_outpos_calibration.json` 指定双零点标定，或使用已将该文件打包的部署包。目标转换、PD、跟随误差和 11 rad/s 速度保护使用原 Rotor 坐标。日志的 `qdot_outpos_policy_obs` 记录实际输入 Actor 的输出端差分速度。
