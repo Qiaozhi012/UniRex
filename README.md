@@ -2,10 +2,13 @@
 
 <p align="center"><strong>Bipedal Dinosaur Robot</strong></p>
 <p align="center"><a href="README_CN.md">简体中文</a> · <a href="docs/hardware.md">Hardware</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot setup</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
+## Introduction
 
-UniRex is an open-source bipedal dinosaur robot powered by 15 Unitree S288 servos. A Radxa ZERO 3W runs the motion policy onboard to control the legs, head, neck, and tail. A separate channel controls the jaw.
+UniRex is an open-source bipedal dinosaur robot built with Unitree S288 servos. It uses 15 S288 servos as joint actuators, combining bio-inspired mechanical design with reinforcement learning-based motion control to explore the locomotion capabilities and development potential of small legged robots.
 
-The included VelStand policy supports walking, turning, and fall recovery. You can deploy the pretrained policy directly or use MuJoCo to replay motions, modify the model, and train new policies.
+Designed for easy replication, flexible development, and open collaboration, UniRex provides a complete development workflow covering mechanical design, hardware assembly, robot modeling, simulation training, and real-world deployment. Developers can build their own robots using the open-source resources, deploy pretrained motion policies, or explore mechanical improvements, motion control algorithms, and robotic applications.
+
+By providing open hardware and software designs alongside a complete development toolchain, UniRex aims to lower the barrier to developing legged robots and offer robotics enthusiasts, researchers, students, and developers an engaging, experimental, and extensible robotics platform.
 
 ## Quick start
 
@@ -26,6 +29,8 @@ Each leg has five actuated joints. Three servos drive the head and neck, one dri
 | [URDF and meshes](unirex_model/unirex_description/) | Inspect links, joints, and assembly geometry |
 | [MuJoCo model](unirex_rl/src/unirex_rl/robot/unirex/) | Review the dynamics and simulated poses |
 | [STEP and STL availability](docs/hardware.md#models) | Check which assembly and printing files are available |
+
+Separate guides for mechanical assembly and wiring are planned.
 
 ## Robot setup
 
