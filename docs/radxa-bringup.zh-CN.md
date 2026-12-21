@@ -1,4 +1,4 @@
-# UniRex 安装与调试指南
+# UniRex 实机调试指南
 
 本文介绍如何在 Radxa ZERO 3W 上安装 UniRex 运行环境，完成硬件通信检查、关节标定、站姿验证和蓝牙手柄测试。使用仓库随附的 VelStand 预训练策略，板端无需安装 PyTorch 或 CUDA。
 

@@ -1,7 +1,7 @@
 <h1 align="center">UniRex</h1>
 
 <p align="center"><strong>Bipedal Dinosaur Robot</strong></p>
-<p align="center"><a href="README.md">简体中文</a> · <a href="docs/hardware.md">Hardware</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot setup</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="docs/hardware.md">Parts list</a> · <a href="docs/assembly.md">Assembly</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot commissioning</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
 
 ## Introduction
 
@@ -15,8 +15,9 @@ By providing open hardware and software designs alongside a complete development
 
 | Goal | Start here | Outcome |
 |---|---|---|
-| Prepare the hardware | [Parts list and model files](docs/hardware.md) | Identify the components, servo IDs, and wiring |
-| Set up an assembled robot | [Radxa setup guide](docs/radxa-bringup.zh-CN.md) | Calibrate the joints, verify the standing pose, and test the controller |
+| Prepare the hardware | [Parts list and model files](docs/hardware.md) | Identify the components and servo IDs |
+| Assemble the robot | [Assembly guide](docs/assembly.md) | Mechanical assembly and wiring (coming soon) |
+| Commission the robot | [Commissioning guide](docs/radxa-bringup.zh-CN.md) | Calibrate the joints, verify the standing pose, and test the controller |
 | Run a simulation | [Workstation setup](docs/install.md#workstation) | Replay the pretrained walking and recovery policy |
 
 The detailed guides are in Simplified Chinese.
@@ -31,9 +32,11 @@ Each leg has five actuated joints. Three servos drive the head and neck, one dri
 | [MuJoCo model](unirex_rl/src/unirex_rl/robot/unirex/) | Review the dynamics and simulated poses |
 | [STEP and STL availability](docs/hardware.md#models) | Check which assembly and printing files are available |
 
-Separate guides for mechanical assembly and wiring are planned.
+## Robot assembly
 
-## Robot setup
+The [assembly guide](docs/assembly.md) will cover mechanical assembly and wiring.
+
+## Robot commissioning
 
 The onboard computer runs the exported ONNX policy without a training environment.
 

@@ -1,6 +1,6 @@
 # UniRex 实机控制手册
 
-首次使用请先完成 [Radxa 安装与调试](../docs/radxa-bringup.zh-CN.md)。以下命令使用本机已标定的 VelStand 策略包。更换机器人后须重新采集零位并验证方向。
+首次使用请先完成 [实机调试](../docs/radxa-bringup.zh-CN.md)。以下命令使用本机已标定的 VelStand 策略包。更换机器人后须重新采集零位并验证方向。
 
 ## 准备控制环境
 
