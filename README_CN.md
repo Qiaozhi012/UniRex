@@ -20,7 +20,7 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 | 模块 | 内容说明 |
 | --- | --- |
 | [机械结构](docs/hardware.md) | 物料清单（BOM）、制造文件及舵机编号 |
-| [安装教程](docs/assembly.md) | 机器人机械组装与硬件安装（待补充） |
+| [安装与调试](docs/radxa-bringup.zh-CN.md) | 系统烧录、硬件通信、关节标定与手柄测试 |
 | [强化学习训练](unirex_rl/README.md) | 机器人模型（URDF）、训练任务、预训练权重、仿真回放及 ONNX 导出 |
 | [实机部署](unirex_deploy/README.md) | 关节标定、策略部署及手柄操作 |
 
@@ -94,7 +94,7 @@ python3 -m venv .venv
 
 随后完成硬件通信检查、本机关节标定、手柄配对及遥控服务配置。板端无需安装 PyTorch 或 CUDA。
 
-详细步骤见 [软件环境配置](docs/install.md#radxa-部署) 和 [实机部署手册](unirex_deploy/README.md)。完整系统镜像烧录教程待补充。
+详细步骤见 [软件环境配置](docs/install.md#radxa-部署) 和 [实机部署手册](unirex_deploy/README.md)。系统烧录与标定步骤见[安装与调试指南](docs/radxa-bringup.zh-CN.md)。
 
 ### 4. 实机遥控
 

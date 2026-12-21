@@ -16,6 +16,8 @@ GPU 检查应输出 True。短程训练输出保存在 runs/。随附的 VelStan
 
 ## Radxa 部署
 
+首次装机请按[安装与调试指南](radxa-bringup.zh-CN.md)完成系统烧录、接线、标定与手柄测试。
+
 在板端安装提供 venv 的 Python 3、Git 和蓝牙工具，启用连接 IMU 的 I²C 总线。使用 radxa 账户并按下列目录安装，以匹配随附的 systemd 服务。
 
 ```bash

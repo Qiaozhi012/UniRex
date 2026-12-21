@@ -20,7 +20,7 @@ By providing open hardware and software designs alongside a complete development
 | Module | Description |
 | --- | --- |
 | [Mechanical Design](docs/hardware.md) | Bill of materials (BOM) and model files |
-| [Assembly Guide](docs/assembly.md) | Mechanical assembly and hardware installation (coming soon) |
+| [Hardware setup (中文)](docs/radxa-bringup.zh-CN.md) | OS installation, communication checks, calibration and controller tests |
 | [Reinforcement Learning](unirex_rl/README.md) | Robot model (URDF), training tasks, pretrained weights, simulation playback, and ONNX export |
 | [Real-World Deployment](unirex_deploy/README.md) | Joint calibration, policy deployment, and gamepad operation |
 
@@ -94,7 +94,7 @@ Run an offline policy bundle check:
 
 Next, verify hardware communication, calibrate the robot's joints, pair the gamepad, and configure the gamepad control service. PyTorch and CUDA are not required on the board.
 
-See the [Software Setup Guide](docs/install.md#radxa-部署) and [Real-World Deployment Guide](unirex_deploy/README.md) for detailed instructions. A complete system image flashing guide is coming soon.
+See the [Software Setup Guide](docs/install.md#radxa-部署) and [Real-World Deployment Guide](unirex_deploy/README.md) for detailed instructions. See the [Radxa setup guide (中文)](docs/radxa-bringup.zh-CN.md) for flashing instructions.
 
 ### 4. Gamepad Control
 
