@@ -26,9 +26,7 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 
 | 资源 | 用途 |
 |---|---|
-| [URDF 与网格](unirex_model/unirex_description/) | 查看连杆、关节和装配关系 |
-| [MuJoCo 模型](unirex_rl/src/unirex_rl/robot/unirex/) | 检查动力学参数和仿真姿态 |
-| [整机 STEP](unirex_model/step/UniRex-assembly.zip) · [SolidWorks 原文件](unirex_model/solidworks/UniRex-SLDPRT.zip) | 查看整机装配关系或下载 SLDPRT 文件 |
+| 装配体文件 | 查看整机装配关系，下载 [STEP](unirex_model/step/UniRex-assembly.zip) 或 [SolidWorks 原文件](unirex_model/solidworks/UniRex-SLDPRT.zip) |
 | [3D 打印件](unirex_model/printing/UniRex-print-parts.zip) | 31 个独立 STEP 文件，详见[打印说明](docs/hardware.md#models) |
 
 ## 整机安装
