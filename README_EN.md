@@ -1,7 +1,7 @@
 <h1 align="center">UniRex</h1>
 
 <p align="center"><strong>Bipedal Dinosaur Robot</strong></p>
-<p align="center"><a href="README.md">简体中文</a> · <a href="docs/hardware.md">Parts list</a> · <a href="assembly/README.md">3D Assembly Lab</a> · <a href="docs/assembly.md">Assembly</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot commissioning</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="docs/hardware.md">Parts list</a> · <a href="https://qiaozhi012.github.io/UniRex-Assembly-Lab/">3D Assembly Lab</a> · <a href="docs/assembly.md">Assembly</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot commissioning</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
 
 ## Introduction
 
@@ -34,9 +34,9 @@ Each leg has five actuated joints. Three servos drive the head and neck, one dri
 
 ## Robot assembly
 
-Follow the [assembly guide](docs/assembly.md) for mechanical assembly and wiring. Open [3D Assembly Lab](assembly/README.md) to rotate the model, inspect exploded views and play assembly sequences.
+Follow the [assembly guide](docs/assembly.md) for mechanical assembly and wiring. Open [3D Assembly Lab](https://qiaozhi012.github.io/UniRex-Assembly-Lab/) to rotate the model, inspect exploded views and play assembly sequences.
 
-[![UniRex 3D Assembly Lab](docs/images/assembly-lab.jpg)](assembly/README.md)
+[![UniRex 3D Assembly Lab](docs/images/assembly-lab.jpg)](https://qiaozhi012.github.io/UniRex-Assembly-Lab/)
 
 ## Robot commissioning
 

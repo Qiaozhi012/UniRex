@@ -1,5 +1,7 @@
 # UniRex 3D Assembly Lab
 
+[在线打开 / Launch 3D Assembly Lab](https://qiaozhi012.github.io/UniRex-Assembly-Lab/)
+
 在仓库根目录运行以下命令，然后打开 [本地装配网页](http://127.0.0.1:8166/assembly/)。
 
 ```bash
