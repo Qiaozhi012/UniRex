@@ -26,7 +26,7 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 
 | 资源 | 用途 |
 |---|---|
-| 装配体文件 | 查看整机装配关系，下载 [STEP](unirex_model/step/UniRex-assembly.zip) 或 [SolidWorks 原文件](unirex_model/solidworks/UniRex-SLDPRT.zip) |
+| [装配体文件](unirex_model/solidworks/UniRex-SLDPRT.zip) | 下载 SolidWorks 原文件（SLDPRT） |
 | [3D 打印件](unirex_model/printing/UniRex-print-parts.zip) | 31 个独立 STEP 文件，详见[打印说明](docs/hardware.md#models) |
 
 ## 整机安装
