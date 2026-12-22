@@ -28,11 +28,28 @@ This guide covers the VelStand controller shipped in this repository and an Xbox
 | RT | Squeeze to open the mouth proportionally. Release to close |
 | LB + A | Sit, release both buttons, then press again to stand |
 | LB + B | Perform one bend lasting about four seconds, then return to VelStand |
+| RB + A | Excited · [V1 gesture build](#emotions) only |
+| RB + B | Sad · [V1 gesture build](#emotions) only |
+| RB + X for one second | Faint · [V1 gesture build](#emotions) only. The robot falls deliberately |
 | LB + RB while active | Support the body and hold for one second to release torque |
 
 Center the sticks and wait for a stable stance before starting a posture action. Release both bumpers for at least 0.25 seconds after startup. Use one combination at a time. Wait for the robot to rise before walking. Leave room for the head to move during a bend. Head commands are temporarily ignored during that action.
 
-The [bundled controller](../unirex_deploy/scripts/unirex_gamepad.py) does not bind LT to independent tail control or RB + A/B/X to expressions.
+<a id="emotions"></a>
+## Emotion gestures (V1 gesture build)
+
+These shortcuts require the gesture-enabled V1 controller and action files on the Radxa. The [controller bundled here](../unirex_deploy/scripts/unirex_gamepad.py) does not yet bind these shortcuts or offer independent tail control with LT.
+
+Start VelStand, center the sticks and wait for the robot to stand still. Release both bumpers for at least 0.25 seconds. **Hold RB first, then press one action button** without holding LB. Release the combination after triggering the gesture. Wait for a stable stance before the next command.
+
+- **Excited · RB + A** — The robot bobs up and down and moves its head. The mouth moves in sync when calibrated.
+- **Sad · RB + B** — The robot lowers its head and moves its mouth.
+- **Faint · RB + X** — Hold both buttons for a full second. The robot falls deliberately. VelStand attempts to stand up, but recovery can fail.
+
+> [!WARNING]
+> Test fainting only with fall protection, clearance around the robot and immediate access to the servo power cutoff. Keep hands clear during recovery. If the robot gets stuck, cut servo power before handling it.
+
+If the log shows `Gesture ignored: stand still first`, release the buttons and wait for a stable stance before trying again. Avoid triggering gestures during posture changes or recovery.
 
 ## Troubleshooting
 
