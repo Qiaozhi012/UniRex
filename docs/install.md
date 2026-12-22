@@ -4,7 +4,7 @@
 
 ## Radxa 部署
 
-首次使用请按[实机调试指南](radxa-bringup.zh-CN.md)完成系统烧录、接线、软件安装、通信检查、关节标定和手柄测试。已完成标定的设备可直接查阅[实机控制手册](../unirex_deploy/README.md)。
+首次使用请按[实机调试指南](radxa-bringup.zh-CN.md)完成系统烧录、[无屏联网](radxa-bringup.zh-CN.md#headless)、[SSH 登录](radxa-bringup.zh-CN.md#first-ssh)、接线、软件安装、通信检查、关节标定和手柄测试。已完成标定的设备可直接查阅[实机控制手册](../unirex_deploy/README.md)。
 
 <a id="workstation"></a>
 ## 训练工作站

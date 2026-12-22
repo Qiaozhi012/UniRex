@@ -2,34 +2,95 @@
 
 本文介绍如何在 Radxa ZERO 3W 上安装 UniRex 运行环境，完成硬件通信检查、关节标定、站姿验证和蓝牙手柄测试。使用仓库随附的 VelStand 预训练策略，板端无需安装 PyTorch 或 CUDA。
 
-[系统烧录](#os) · [硬件连接](#wiring) · [软件安装](#install) · [通信检查](#comm) · [关节标定](#zero) · [站姿验证](#home) · [手柄控制](#gamepad) · [故障排查](#trouble)
+[系统烧录](#os) · [无屏联网](#headless) · [SSH 登录](#first-ssh) · [硬件连接](#wiring) · [软件安装](#install) · [通信检查](#comm) · [关节标定](#zero) · [站姿验证](#home) · [手柄控制](#gamepad) · [故障排查](#trouble)
 
 > [!WARNING]
 > 接线前断开电源。标定及首次站姿测试时，使用支架固定机身，使双脚离地，确保各关节有足够的运动空间。行走测试时使用防跌保护装置，并确保可以立即切断舵机电源。禁止同时运行多个舵机控制程序。
 
 <a id="os"></a>
-## 1. 烧录系统
+## 1. 烧录系统与首次 SSH 登录
 
-准备 Radxa ZERO 3W、5 V 电源、显示器、键盘及存储介质。从 [Radxa 资源中心](https://docs.radxa.com/en/zero/zero3/download) 下载适用于 ZERO 3W 的 Radxa OS（Debian 12，arm64）镜像并解压。烧录会清除目标介质上的数据，请先备份。
+使用 microSD 卡时，可以在电脑上预先配置 Wi-Fi 和 SSH，无需接显示器或键盘。已烧录 eMMC 或需要在桌面联网时，按 [1.3 有屏配置](#desktop) 操作。已经可以通过 SSH 登录的读者可直接做[系统检查](#first-check)。
 
-### 1.1 写入镜像
+### 1.1 准备与烧录
 
-根据存储介质选择一种方式。
+| 项目 | 要求 |
+|---|---|
+| 主控板与供电 | Radxa ZERO 3W，使用 [USB-C 1（USB 2.0 OTG）](https://docs.radxa.com/en/zero/zero3/getting-started/preparation) 供电，仅支持 5 V，建议电源额定输出至少 2 A |
+| 存储介质 | 推荐 32 GB 或更大的 microSD 卡和读卡器，也可使用带 eMMC 的板型 |
+| 系统镜像 | 从 [Radxa 资源中心](https://docs.radxa.com/en/zero/zero3/download) 下载 ZERO 3W 的 Debian 12 arm64 镜像并解压。本节无屏流程实测使用 `radxa-zero3_bookworm_kde_b1.img` |
+| 开发电脑与网络 | 准备 [balenaEtcher](https://etcher.balena.io/) 或 Rufus。电脑和主控板应接入同一可信局域网，设备之间允许互访 |
 
-- **microSD 卡**。将卡通过读卡器连接至计算机。打开 [balenaEtcher](https://etcher.balena.io/)，依次选择 **Flash from file**、**Select target**，核对镜像及目标设备后单击 **Flash!**。校验完成后安全弹出，断电插入主控板。[microSD 烧录图解](https://docs.radxa.com/en/zero/zero3/getting-started/install-os)
-- **板载 eMMC**。仅适用于配备 eMMC 的型号。移除 microSD 卡并断电，按住板背的 Maskrom 键，通过 USB 数据线将 USB-C 1（OTG）连接至计算机。识别到 Maskrom 设备后松开按键，按 [eMMC 烧录说明](https://docs.radxa.com/en/zero/zero3/low-level-dev/install-os-on-emmc) 加载对应的 Loader 并写入镜像。完成后断开数据线。
+**烧录会清除目标介质上的数据。** 先备份并核对设备容量，再选择一种方式。
 
-### 1.2 启动与联网
+- **microSD 卡**。将卡通过读卡器连接到电脑。在 balenaEtcher 中依次选择 **Flash from file**、**Select target** 和 **Flash!**。等待校验完成。无屏配置需要在首次启动前编辑卡上的文件，请先留在电脑上。若烧录工具已弹出卡片，重新插入读卡器。参见 [microSD 烧录图解](https://docs.radxa.com/en/zero/zero3/getting-started/install-os)。
+- **板载 eMMC**。移除 microSD 卡并断电，按住板背的 Maskrom 键，通过 USB 数据线将 USB-C 1（OTG）连接至电脑。识别到 Maskrom 设备后松开按键，按 [eMMC 烧录说明](https://docs.radxa.com/en/zero/zero3/low-level-dev/install-os-on-emmc) 加载对应的 Loader 并写入镜像。完成后断开数据线，转到 [1.3](#desktop)。
 
-通过 USB-C 1 接入 5 V 电源。Radxa OS 默认用户名和初始密码均为 `radxa`。首次登录后立即修改密码，将主控板和开发计算机连接至同一局域网。在主控板终端执行以下命令。
+<a id="headless"></a>
+### 1.2 无屏配置 Wi-Fi 和 SSH
+
+在**开发电脑**上打开 microSD 卡。实测镜像包含 `config`（初始化配置）、`efi`（启动）和 `rootfs`（Debian 系统）三个分区。Ubuntu 上可用 `lsblk -o NAME,LABEL,SIZE,MOUNTPOINTS` 查看实际挂载位置。
+
+1. 对于上述实测镜像，打开 `config` 分区中的 `config.txt`，Ubuntu 上常见路径为 `/media/<用户名>/config/config.txt`。保留原内容，在末尾分两行追加以下命令。其他镜像若按[官方无屏指南](https://docs.radxa.com/zero/zero/radxa-os/headless)使用 `before.txt` 做首次初始化，请按卡内[配置示例](https://github.com/radxa-pkg/rsetup/blob/main/config/before.txt)编辑该文件，避免在两处重复配置。
+2. 将 `WIFI_NAME` 和 `WIFI_PASSWORD` 替换为实际网络名称和密码。先启用 SSH，再连接 Wi-Fi。
+
+```text
+enable_service ssh
+connect_wi-fi WIFI_NAME WIFI_PASSWORD
+```
+
+> [!IMPORTANT]
+> 实测镜像中的 `rsetup 0.4.16` 按空白字符拆分参数，会把引号当作名称或密码的一部分。**不要加引号**。名称或密码含空格时，改用桌面或串口配置网络。配置文件含明文密码，请勿上传或分享。
+
+保存文件，安全弹出整张卡。主控板断电时插卡，接通 USB-C 1 电源，首次启动等待约 2～3 分钟，然后直接进入 [1.4](#first-ssh)。
+
+<a id="desktop"></a>
+### 1.3 有屏配置（可选）
+
+断电时接好显示器和键盘，使用 microSD 卡时先插卡。通过 USB-C 1 上电，登录桌面并连接 Wi-Fi。实测镜像的初始用户名和密码均为 `radxa`。在**主控板终端**启用 SSH 并查看 IP 地址。
 
 ```bash
-passwd
 sudo systemctl enable --now ssh
 hostname -I
 ```
 
-在开发计算机上执行 `ssh radxa@<主控板IP>`，将占位符替换为主控板的实际 IPv4 地址。首次连接时核对 SSH 主机指纹。
+<a id="first-ssh"></a>
+### 1.4 查找主控板并登录
+
+在**开发电脑**的终端执行以下命令。批量配置时，建议每次只给一块使用默认主机名的新板上电。
+
+```bash
+ssh radxa@radxa-zero3.local
+```
+
+如果局域网不支持 mDNS，或提示无法解析主机名，请在路由器的 DHCP 客户端列表中查找 `radxa-zero3`。也可在 Ubuntu 电脑上用 `ip -br addr` 确认电脑连接的网段，向网络管理员核对主控板的租约。将下面的示例地址替换为主控板的实际 IPv4 地址。
+
+```bash
+ssh radxa@192.168.1.100
+```
+
+首次连接时核对主机指纹，确认连接的是自己的主控板。上述镜像的默认用户名和初始密码均为 `radxa`。登录后立即在**主控板**上执行 `passwd` 修改密码。输入密码时终端不会显示字符。
+
+<a id="first-check"></a>
+### 1.5 检查初始化结果
+
+在 **SSH 会话**中执行以下命令。
+
+```bash
+hostname
+ip -br addr
+cat /etc/os-release
+uname -m
+free -h
+lsblk
+df -h
+systemctl is-active ssh
+systemctl is-enabled ssh
+```
+
+确认主控板已获得局域网地址，系统为 Debian 12（Bookworm），架构为 `aarch64`。最后两条命令应依次输出 `active` 和 `enabled`，表示 SSH 正在运行且开机自启。实测 1 GB 板卡显示约 973 MiB 内存，标称 32 GB 的卡显示约 29.1 GiB，其他容量的设备以实际输出为准。
+
+检查通过后，执行 `sudo poweroff`，等待关机后断电，继续[连接硬件](#wiring)。如果无法登录，先按[首次启动排查](#boot-help)检查。
 
 <a id="wiring"></a>
 ## 2. 连接硬件
@@ -317,6 +378,29 @@ Environment=UNIREX_GAMEPAD_ADDRESS=<MAC>
 
 <a id="trouble"></a>
 ## 8. 常见问题
+
+<a id="boot-help"></a>
+### 首次启动与 SSH
+
+| 现象 | 处理方法 |
+|---|---|
+| 找不到主控板 IP | 检查供电、Wi-Fi 名称和密码，确认没有多余引号。检查路由器 DHCP 列表，确认电脑和主控板在同一局域网 |
+| SSH 连接超时 | 核对当前 IP，确认主控板已联网，检查访客网络或客户端隔离是否阻止设备互访 |
+| SSH 连接被拒绝 | 在主控板本地终端执行 `systemctl status ssh`，按 [1.3](#desktop) 启用服务 |
+| SSH 密码错误 | 确认用户名为 `radxa`。已改过密码的板子应使用新密码 |
+| 无法启动 | 核对镜像型号、烧录校验结果和供电，尝试查看启动日志 |
+
+**离线查看日志**。如果主控板无法联网，先关机并断电，再取出 microSD 卡。在 Ubuntu 电脑上挂载 `rootfs` 分区，按实际挂载位置调整第一行。以下命令读取卡上最后一次启动的记录，需要该次启动已写入持久化日志。
+
+```bash
+ROOTFS="/media/$USER/rootfs"
+sudo journalctl --directory="$ROOTFS/var/log/journal" \\
+  -b 0 -u rsetup.service -u NetworkManager.service -u ssh.service
+```
+
+实测中曾出现 SSH 已监听 22 端口，但 Wi-Fi 连续连接失败 10 次的情况。日志显示 `rsetup` 把双引号也读进了网络名称。去掉 `config.txt` 中名称和密码两侧的引号后，安全弹出卡片，断电插卡再启动，Wi-Fi 和 SSH 均恢复正常。
+
+### 实机调试
 
 | 现象 | 处理方法 |
 |---|---|
