@@ -1,7 +1,7 @@
 <h1 align="center">UniRex</h1>
 
 <p align="center"><strong>Bipedal Dinosaur Robot</strong></p>
-<p align="center"><a href="README.md">简体中文</a> · <a href="docs/hardware.md">Parts list</a> · <a href="https://qiaozhi012.github.io/UniRex-Assembly-Lab/">3D Assembly Lab</a> · <a href="docs/assembly.md">Assembly</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot commissioning</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="docs/hardware.md">Parts list</a> · <a href="https://qiaozhi012.github.io/UniRex-Assembly-Lab/">3D Assembly Lab</a> · <a href="docs/assembly.md">Assembly</a> · <a href="docs/radxa-bringup.zh-CN.md">Robot commissioning</a> · <a href="docs/user-guide.en.md">User guide</a> · <a href="unirex_rl/README.md">Simulation and training</a></p>
 
 ## Introduction
 
@@ -18,6 +18,7 @@ By providing open hardware and software designs alongside a complete development
 | Prepare the hardware | [Parts list and model files](docs/hardware.md) | Identify the components and servo IDs |
 | Assemble the robot | [Assembly guide](docs/assembly.md) | Mechanical assembly and wiring |
 | Commission the robot | [Commissioning guide](docs/radxa-bringup.zh-CN.md) | Calibrate the joints, verify the standing pose, and test the controller |
+| Operate the robot | [User guide](docs/user-guide.en.md) | Learn gamepad controls, walking, posture actions and shutdown |
 | Run a simulation | [Workstation setup](docs/install.md#workstation) | Replay the pretrained walking and recovery policy |
 
 The detailed guides are in Simplified Chinese.

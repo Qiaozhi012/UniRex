@@ -45,6 +45,8 @@ python scripts/run_unirex_radxa.py --bundle "$BUNDLE" --run
 
 ## 手柄控制
 
+已完成配置？直接查看[使用手册与手柄按键速查](../docs/user-guide.zh-CN.md)。
+
 按[手柄配对与测试步骤](../docs/radxa-bringup.zh-CN.md#gamepad)连接设备。先运行输入诊断，确认按键和摇杆映射正确，按 Ctrl+C 退出。
 
 ```bash
