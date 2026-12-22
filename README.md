@@ -1,7 +1,7 @@
 <h1 align="center">UniRex</h1>
 
 <p align="center"><strong>双足恐龙机器人</strong></p>
-<p align="center"><a href="README_EN.md">English</a> · <a href="docs/hardware.md">硬件清单</a> · <a href="docs/assembly.md">整机安装</a> · <a href="docs/radxa-bringup.zh-CN.md">实机调试</a> · <a href="unirex_rl/README.md">仿真与训练</a></p>
+<p align="center"><a href="README_EN.md">English</a> · <a href="docs/hardware.md">硬件清单</a> · <a href="assembly/README.md">3D Assembly Lab</a> · <a href="docs/assembly.md">整机安装</a> · <a href="docs/radxa-bringup.zh-CN.md">实机调试</a> · <a href="unirex_rl/README.md">仿真与训练</a></p>
 
 ## 项目简介
 
@@ -16,7 +16,7 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 | 开发目标 | 起点 | 完成后 |
 |---|---|---|
 | 准备硬件 | [物料清单与模型文件](docs/hardware.md) | 核对部件规格和舵机编号 |
-| 安装机器人 | [整机安装指南](docs/assembly.md) | 结构安装与线路连接（待补充） |
+| 安装机器人 | [整机安装指南](docs/assembly.md) | 结构安装与线路连接 |
 | 调试已组装的机器人 | [实机调试指南](docs/radxa-bringup.zh-CN.md) | 完成关节标定、站姿验证和手柄试走 |
 | 在计算机上运行仿真 | [工作站环境配置](docs/install.md#workstation) | 使用随附权重回放行走与跌倒恢复 |
 
@@ -32,7 +32,9 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 
 ## 整机安装
 
-[整机安装指南](docs/assembly.md)将介绍机械结构安装和线路连接。
+按[整机安装指南](docs/assembly.md)安装双腿、尾巴和躯干，再装头颈并接线。打开 [3D Assembly Lab](assembly/README.md) 可旋转模型、查看爆炸图和播放装配演示。
+
+[![UniRex 3D Assembly Lab](docs/images/assembly-lab.jpg)](assembly/README.md)
 
 ## 实机调试
 
