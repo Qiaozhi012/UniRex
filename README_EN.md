@@ -30,7 +30,8 @@ Each leg has five actuated joints. Three servos drive the head and neck, one dri
 |---|---|
 | [URDF and meshes](unirex_model/unirex_description/) | Inspect links, joints, and assembly geometry |
 | [MuJoCo model](unirex_rl/src/unirex_rl/robot/unirex/) | Review the dynamics and simulated poses |
-| [STEP and STL availability](docs/hardware.md#models) | Check which assembly and printing files are available |
+| [Assembly STEP](unirex_model/step/UniRex-assembly.zip) · [SolidWorks file](unirex_model/solidworks/UniRex-SLDPRT.zip) | Inspect the assembly or download the original SLDPRT file |
+| [3D printing parts](unirex_model/printing/UniRex-print-parts.zip) | 31 individual STEP files. Print two copies of each part marked `-x2`. |
 
 ## Robot assembly
 
