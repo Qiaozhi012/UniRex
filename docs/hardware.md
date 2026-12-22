@@ -9,8 +9,8 @@
 |---|---|---|
 | [URDF](../unirex_model/unirex_description/urdf/unirex.urdf) | 查看连杆和关节定义 | 已提供 |
 | [MuJoCo MJCF](../unirex_rl/src/unirex_rl/robot/unirex/robot_unirex_s288_full.xml) | 仿真与策略训练 | 已提供 |
-| [整机 STEP](../unirex_model/step/UniRex-assembly.zip) | 查看整机装配关系，含 `konglong.STEP` | 已提供 |
-| [SolidWorks 原文件](../unirex_model/solidworks/UniRex-SLDPRT.zip) | 用 SolidWorks 打开 `konglong.SLDPRT` | 已提供 |
+| [整机 STEP](../unirex_model/step/UniRex-assembly.zip) | 查看整机装配关系，含 `unirex.STEP` | 已提供 |
+| [SolidWorks 原文件](../unirex_model/solidworks/UniRex-SLDPRT.zip) | 用 SolidWorks 打开 `unirex.SLDPRT` | 已提供 |
 | [3D 打印件](../unirex_model/printing/UniRex-print-parts.zip) | 31 个独立 STEP 文件 | 已提供 |
 
 下载打印件 ZIP 并解压，将各零件导入支持 STEP 的切片软件。文件名带 `-x2` 的零件各打印两件，带 `_left` 和 `_right` 的零件分别对应左右两侧。鞋底文件为 `sole_TPU-x2.STEP`。
