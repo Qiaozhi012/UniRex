@@ -45,6 +45,7 @@ The onboard computer runs the exported ONNX policy without a training environmen
 2. [Check communication](docs/radxa-bringup.zh-CN.md#comm) with the IMU and all 15 servos.
 3. [Calibrate each joint group](docs/radxa-bringup.zh-CN.md#zero), check the direction of each joint, and verify the HOME pose.
 4. [Pair the controller](docs/radxa-bringup.zh-CN.md#gamepad) and test its inputs before walking with fall protection.
+5. After the walking test, [enable startup and controller reconnection](docs/radxa-bringup.zh-CN.md#autostart).
 
 > [!WARNING]
 > Calibrate each robot individually. Support the chassis, allow clearance for joint movement, and keep the servo power cutoff within reach.

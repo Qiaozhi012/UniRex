@@ -43,6 +43,7 @@ UniRex 以易于复刻、灵活开发和开放共享为设计理念，提供从�
 2. [检查通信](docs/radxa-bringup.zh-CN.md#comm)，确认 15 个舵机和 IMU 均有反馈。
 3. [分组标定](docs/radxa-bringup.zh-CN.md#zero)，逐轴核对方向，再验证 HOME 站姿。
 4. [配对手柄](docs/radxa-bringup.zh-CN.md#gamepad)，完成只读输入测试后，在防跌保护下试走。
+5. 试走通过后，配置[上电自动启动与手柄回连](docs/radxa-bringup.zh-CN.md#autostart)。
 
 > [!WARNING]
 > 每台机器人都需要独立采集零点。首次驱动关节前应固定机身，确认运动空间充足，并确保能够立即切断舵机电源。

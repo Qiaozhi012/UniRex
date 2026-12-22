@@ -2,7 +2,7 @@
 
 本文介绍如何在 Radxa ZERO 3W 上安装 UniRex 运行环境，完成硬件通信检查、关节标定、站姿验证和蓝牙手柄测试。使用仓库随附的 VelStand 预训练策略，板端无需安装 PyTorch 或 CUDA。
 
-[系统烧录](#os) · [无屏联网](#headless) · [SSH 登录](#first-ssh) · [硬件连接](#wiring) · [软件安装](#install) · [通信检查](#comm) · [关节标定](#zero) · [站姿验证](#home) · [手柄控制](#gamepad) · [故障排查](#trouble)
+[系统烧录](#os) · [无屏联网](#headless) · [SSH 登录](#first-ssh) · [硬件连接](#wiring) · [软件安装](#install) · [通信检查](#comm) · [关节标定](#zero) · [站姿验证](#home) · [手柄连接](#gamepad) · [上电自动启动](#autostart) · [故障排查](#trouble)
 
 > [!WARNING]
 > 接线前断开电源。标定及首次站姿测试时，使用支架固定机身，使双脚离地，确保各关节有足够的运动空间。行走测试时使用防跌保护装置，并确保可以立即切断舵机电源。禁止同时运行多个舵机控制程序。
@@ -297,43 +297,59 @@ python scripts/run_unirex_radxa.py --bundle "$BUNDLE" --home
 机器人将在约 12 秒内平滑过渡至 HOME。日志由 `RAMP` 变为 `HOLD` 后，确认左右腿姿态对称、脚底基本水平，各关节无干涉或持续振动。HOME 仅保持固定姿态，不提供动态平衡。托稳机身，按 Ctrl+C 卸力，等待程序退出。
 
 <a id="gamepad"></a>
-## 7. 配对手柄并测试行走
+## 7. 连接蓝牙遥控器与上电自动启动
 
-### 7.1 蓝牙配对
+首次使用按 7.1～7.3 完成配对、输入测试和前台试走。需要脱离电脑使用时，再配置 [7.4 上电自动启动](#autostart)。配置完成后，日常使用直接看 [7.5](#daily-gamepad)。
 
-将手柄切换到兼容 Xbox 的蓝牙配对模式。在主控板上启动蓝牙服务。
+> **上电后自动启动手柄服务，机器人保持待机。** 待机时没有运动策略输出，机器人不能自行站稳。先支撑机身，确认防跌保护到位，再用 LB + RB 进入运动控制。
+
+### 7.1 首次蓝牙配对
+
+1. 断开手柄与其他电脑或主机的连接。以支持蓝牙的 Xbox 手柄为例，按 Xbox 键开机，再按住顶部配对键，直到指示灯快速闪烁。
+2. 通过 SSH 登录 Radxa，执行以下命令。后续命令都在主控板上运行。
 
 ```bash
+cd ~/Unirex/unirex_deploy
+source .venv/bin/activate
+export BUNDLE="$PWD/scripts/models/velstand"
 sudo systemctl enable --now bluetooth
 bluetoothctl
 ```
 
-在 `bluetoothctl` 中逐行执行。扫描到目标手柄后，将 `<MAC>` 替换为实际蓝牙地址。
+在 `bluetoothctl` 提示符下逐行执行，等待出现 `Device AA:BB:CC:DD:EE:FF Xbox Wireless Controller` 一类的记录。
 
 ```text
 power on
 agent on
 default-agent
 scan on
-pair <MAC>
-trust <MAC>
-connect <MAC>
-info <MAC>
+```
+
+记下目标手柄的蓝牙地址。下文所有 `AA:BB:CC:DD:EE:FF` 都是示例，请替换为实际地址。逐行执行，等待配对成功后再继续。如提示确认，请先核对设备。
+
+```text
+pair AA:BB:CC:DD:EE:FF
+trust AA:BB:CC:DD:EE:FF
+connect AA:BB:CC:DD:EE:FF
+info AA:BB:CC:DD:EE:FF
 scan off
 quit
 ```
 
-确认 `Paired`、`Trusted`、`Connected` 均为 `yes`。程序默认匹配 `Xbox Wireless Controller`。连接多台同名设备时，执行 `export UNIREX_GAMEPAD_ADDRESS="<MAC>"` 指定手柄。
+确认 `Paired: yes`、`Trusted: yes`、`Connected: yes`。若配对后已经连接，可跳过 `connect`。已配对的手柄日常使用无需重复配对。
 
-### 7.2 验证输入
+### 7.2 只读测试手柄
 
-保持手柄控制服务停止，执行只读诊断。
+先退出运动控制并关闭前台程序。若已安装开机服务，先执行 `sudo systemctl stop unirex-gamepad.service`。在刚才的 SSH 终端里执行以下命令，验证指定手柄能被程序识别。诊断程序不会打开舵机设备。
 
 ```bash
+export UNIREX_GAMEPAD_ADDRESS="AA:BB:CC:DD:EE:FF"
 python scripts/diagnose_unirex_gamepad.py
 ```
 
-依次拨动摇杆、按压扳机和肩键，确认各通道独立变化且松开后回中。按下表测试 LB + RB，确认模拟状态能在 `idle` 和 `active` 间切换。按 Ctrl+C 退出。
+- 看到 `Gamepad connected` 后，依次拨动左右摇杆，观察 `lx/ly`、`rx/ry`，再按扳机和肩键，观察 `LT/RT`、`LB/RB`。
+- 松开两个肩键至少 0.25 秒，再同时短按 LB + RB，确认显示 `Simulated state now active`。松开后再同时按住 1 秒，确认回到 `idle`。
+- 按 Ctrl+C 退出诊断。若蓝牙已连接但没有输入，先看[手柄排查](#gamepad-help)，不要直接试走。
 
 ### 7.3 启动运动控制
 
@@ -358,23 +374,74 @@ python scripts/unirex_gamepad_supervisor.py
 
 首次测试先确认机器人能稳定站立，再轻推左摇杆低速前进，松开后确认停止行走。托稳机身后退出运动控制，确认返回 `idle`，再按 Ctrl+C 关闭前台程序。**摇杆回中仅清零运动指令，舵机仍处于受控状态。**
 
-### 7.4 配置开机待命（可选）
+<a id="autostart"></a>
+### 7.4 上电自动启动与手柄回连
 
-前台测试通过并退出后执行。服务启动后进入待机状态，等待手柄指令。
+**只需安装一次。** 前台试走通过后，托稳机身，退出运动控制并关闭前台程序。以下步骤使用第 3 节的标准安装目录。先检查服务将使用的 Python 路径。
+
+```bash
+cd /home/radxa/Unirex/unirex_deploy
+.venv/bin/python scripts/deploy_unirex_s288_real.py --bundle scripts/models/velstand --gamepad --check
+```
+
+确认检查通过再继续。若使用其他目录、用户名或虚拟环境，先核对[安装脚本](../unirex_deploy/scripts/install_unirex_gamepad_service.sh)中的 `PROJECT_DIR` 和[服务模板](../unirex_deploy/systemd/unirex-gamepad.service)中的 `User`、`WorkingDirectory`、`ExecStart`。已有定制服务的设备先用 `systemctl cat unirex-gamepad.service` 核对现有配置，安装脚本会覆盖主服务文件和蓝牙启动配置。
 
 ```bash
 sudo bash scripts/install_unirex_gamepad_service.sh
-systemctl status unirex-gamepad.service --no-pager
+sudo systemctl edit unirex-gamepad.service
 ```
 
-服务不会继承终端的环境变量。如需绑定手柄，执行 `sudo systemctl edit unirex-gamepad.service`，写入以下内容并替换地址。
+脚本会安装、启用并立即启动手柄服务。编辑器打开后，在顶部可编辑区域写入以下两行，替换为 7.1 记录的地址并保存退出。若使用 nano，按 Ctrl+O、回车保存，再按 Ctrl+X 退出。
 
 ```ini
 [Service]
-Environment=UNIREX_GAMEPAD_ADDRESS=<MAC>
+Environment="UNIREX_GAMEPAD_ADDRESS=AA:BB:CC:DD:EE:FF"
 ```
 
-保存后在待机状态执行 `sudo systemctl restart unirex-gamepad.service`。再次标定或运行前台程序前，先退出运动控制，再执行 `sudo systemctl stop unirex-gamepad.service`。
+SSH 终端中的 `export` 不会传给系统服务。写入地址后，待机程序只接受该手柄，并在未检测到输入设备时约每 15 秒尝试连接一次。未设置地址时，程序按 `Xbox Wireless Controller` 名称匹配，不主动发起蓝牙连接。
+
+保持手柄肩键松开，在待机状态下应用配置并检查结果。
+
+```bash
+sudo systemctl restart unirex-gamepad.service
+systemctl is-enabled bluetooth.service unirex-gamepad.service
+systemctl is-active bluetooth.service unirex-gamepad.service
+```
+
+两个服务应分别显示 `enabled` 和 `active`。托稳机身并关闭舵机电源，执行 `sudo reboot` 验证开机启动。SSH 会断开。主控板重启后打开手柄，重新登录，**不手动启动任何控制程序**，直接检查本次启动的状态。
+
+```bash
+systemctl status unirex-gamepad.service --no-pager
+bluetoothctl info AA:BB:CC:DD:EE:FF
+sudo journalctl -b -u unirex-gamepad.service -n 50 --no-pager
+```
+
+确认服务为 `active (running)`、蓝牙显示 `Connected: yes`，日志中先后出现 `UniRex gamepad state machine ready` 和 `Gamepad connected`。这三项分别表示服务已运行、手柄已连接、程序已读到手柄。
+
+<a id="daily-gamepad"></a>
+### 7.5 日常上电与退出
+
+1. 支撑机身并做好防跌保护，确认周围留有空间。给机器人上电，打开手柄，保持摇杆回中、肩键松开，等待主控板启动并与手柄连接。正常情况下无需 SSH 登录。
+2. 确认机器人直立、舵机供电正常，松开 LB、RB 至少 0.25 秒，再同时按住约 0.15 秒后松开。站稳后再推动摇杆。
+3. 结束时先让摇杆回中，托稳机身，松开两个肩键至少 0.25 秒，再同时按住 LB + RB 约 1 秒。确认舵机卸力并返回待机。需要关机时，在主控板执行 `sudo poweroff`，等系统关机后断电。
+
+<a id="gamepad-help"></a>
+### 7.6 手柄排查与服务管理
+
+| 现象 | 检查方法 |
+|---|---|
+| 重启后手柄不回连 | 打开手柄并断开其他主机，执行 `bluetoothctl connect AA:BB:CC:DD:EE:FF`。用 `systemctl cat unirex-gamepad.service` 核对绑定地址，更换手柄后重新配对并更新地址 |
+| 蓝牙已连接，程序没有输入 | 用 `grep -H . /sys/class/input/event*/device/{name,uniq}` 核对设备名称和地址。程序要求名称为 `Xbox Wireless Controller`。运行 `id -nG` 确认用户属于 `input` 组，新增用户组后重新登录 |
+| 服务反复重启 | 查看本次启动日志，核对安装目录、虚拟环境和依赖。若前台测试正常，尤其要比较前台与服务使用的 Python 路径 |
+
+重新标定或运行前台程序前，先托稳机身、退出运动控制，再停止服务。根据需要选择一条命令执行。
+
+| 目的 | 命令 |
+|---|---|
+| 暂停服务，保留下次开机启动 | `sudo systemctl stop unirex-gamepad.service` |
+| 结束标定并关闭前台程序后恢复待机 | `sudo systemctl start unirex-gamepad.service` |
+| 停止服务并取消开机启动 | `sudo systemctl disable --now unirex-gamepad.service` |
+| 重新启用并立即启动 | `sudo systemctl enable --now unirex-gamepad.service` |
 
 <a id="trouble"></a>
 ## 8. 常见问题
@@ -408,7 +475,6 @@ sudo journalctl --directory="$ROOTFS/var/log/journal" \\
 | `imu_candidates` 为空 | 确认已启用 I2C4-M0 并重启。断电检查 Pin 27、Pin 28、供电和共地 |
 | `Incomplete zero/direction` | 确认四组零点和方向已写入同一份 `calibration.json` |
 | HOME 过渡时提示超限 | 卸力后检查初始姿态、零点及关节方向。禁止通过扩大限位继续测试 |
-| 蓝牙已连接但无输入 | 检查手柄模式、设备名称、蓝牙地址和 `input` 用户组 |
-| 手柄服务无法启动 | 执行 `journalctl -u unirex-gamepad.service -b -n 50 --no-pager`，检查安装目录和虚拟环境 |
+| 手柄连接或开机启动异常 | 参见[手柄排查与服务管理](#gamepad-help) |
 
 更换舵机或重新装配关节后，应重新确认零点和方向。更新软件前，将本机标定文件备份至仓库以外的目录。
